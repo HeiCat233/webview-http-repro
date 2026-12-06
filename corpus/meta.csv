@@ -1,0 +1,99 @@
+package,name,categories,apk,size,sha256,versionCode,minSdk,added,license,source
+alt.nainapps.sharepaste.fdroid,,Internet,alt.nainapps.sharepaste.fdroid_1734722268.apk,10227615,066ee0406d8ee9daaea521290777fc4dcfa42845eed8bbfcdb7feaffdaabe965,1734722268,26,1735469801000,AGPL-3.0-only,f-droid
+android.jonas.fakestandby,,System,android.jonas.fakestandby_14.apk,1798099,88495a6fa0500a2d0e23b632a4dfee1bfb89fc4ad65602d4e4730108e8a8127f,14,23,1680366866000,GPL-3.0-or-later,f-droid
+app.canapestudio.webmote,,Remote Controller,app.canapestudio.webmote_1.apk,2752064,aeeb65b9189f07fcb9a602484f9b3b5c7ed3d4210d68a537c8a7bcdb783aff99,1,26,1795195026044,GPL-3.0-only,f-droid
+be.humanoids.webthingify,,Internet,be.humanoids.webthingify_2.apk,2541163,4bb0adc701ab5f7230dcaeb2753a27eb2964c8fc4050ec05cb7f09cf9b064897,2,26,1564876800000,MIT,f-droid
+bou.amine.apps.readerforselfossv2.android,,"Internet,News,Reading",bou.amine.apps.readerforselfossv2.android_125051211.apk,4199215,1f77c4b1f953109fa3d2f9d1189d0c2bc24c6ce827a5ada77ced0bc21a05103f,125051211,25,1746568597000,GPL-3.0-only,f-droid
+btools.routingapp,,Navigation,btools.routingapp_57.apk,3532649,50e725b0af1e66967e7eec32b006187d35311627e09dec226843831c0aec3d41,57,23,1793273970519,MIT,f-droid
+ca.andries.portknocker,,"Internet,Security",ca.andries.portknocker_1.apk,3525018,f54d6d05f299ba2b2e7c351a411b9531ee7fd95b3af02d59cb50b74ef30ea017,1,19,1609200000000,MIT,f-droid
+ca.asmat.foggymaps,,"Navigation,Sports & Health",ca.asmat.foggymaps_21.apk,4069621,0578b4741405f29b6a20f6ec613cf1c99610838acce5e61a411b3213c550af4c,21,33,1789475328195,AGPL-3.0-or-later,f-droid
+ca.rmen.android.poetassistant,,"Translation & Dictionary,Writing",ca.rmen.android.poetassistant_113201.apk,22496650,d24c0d166c78bb928a0da3bf523d09676235fe7875da6f24175d5c7e7d7e2647,113201,23,1792083575173,GPL-3.0-only,f-droid
+ca.snoe.deedum,,"Browser,Internet",ca.snoe.deedum_21.apk,21326764,19201af4b701f2d08569f31a5d799674eb83b82e3179e954294d1d9c82a9af60,21,16,1649635200000,GPL-3.0-only,f-droid
+ch.abertschi.waterme.water_me,,"Internet,Sports & Health",ch.abertschi.waterme.water_me_8.apk,19943429,d42d78005adb5f93015cff1c89a11be416d0304d4a697b2a29d3ba137a68bcdc,8,21,1682422669000,GPL-3.0-only,f-droid
+co.timsmart.vouchervault,,Pass Wallet,co.timsmart.vouchervault_29.apk,22561421,d980bc5aac0b98d95fe171817fca78ca797ab3dd3426d6f779f012db097d9400,29,22,1645833600000,GPL-3.0-or-later,f-droid
+com.acszo.redomi.repo,,Multimedia,com.acszo.redomi.repo_10403.apk,1989538,2676e93a0179356df0cccb9c760e7c56b114eb049c5e539893014586c489bfc9,10403,26,1788427366142,GPL-3.0-only,f-droid
+com.adeeteya.font_gallery,,Development,com.adeeteya.font_gallery_7.apk,22914593,c2420ddfd46b36df96ebb0779cc68b483a3d4d84de6fe321f2da74581e378b4d,7,21,1747214332000,MIT,f-droid
+com.aditya1875.pokeverse,,Game Helper,com.aditya1875.pokeverse_21.apk,8677506,fbbd68a3326bc1b7c41d69220c2bd125fe3038d841e485687deb56357573417b,21,25,1761241346000,MIT,f-droid
+com.anysoftkeyboard.languagepack.dutch_oss,,Keyboard & IME,com.anysoftkeyboard.languagepack.dutch_oss_6158.apk,6060269,ff242b4a03e8ab5ac6b174ee1e469ac86815eacb2afedb78a4621d39ddbc97eb,6158,21,1752589004000,Apache-2.0,f-droid
+com.anysoftkeyboard.languagepack.hebrew,,Keyboard & IME,com.anysoftkeyboard.languagepack.hebrew_6158.apk,4360089,b0ffc6e5847aa2db96467993071d046db9c00347e194571301d93a509e314c3f,6158,21,1752589020000,Apache-2.0,f-droid
+com.anysoftkeyboard.languagepack.norwegian,,Keyboard & IME,com.anysoftkeyboard.languagepack.norwegian_6158.apk,5466460,671bda8ee6f7d93426c00cf2208d1e83fea0192289a4a03ee19f6978ccf928ce,6158,21,1752589041000,Apache-2.0,f-droid
+com.anysoftkeyboard.languagepack.piedmontese,,Keyboard & IME,com.anysoftkeyboard.languagepack.piedmontese_6158.apk,3712640,bcc2015f861c10fa48bbc4a7293193ca8955b0b5ddefec2afba04837aa7071a1,6158,21,1752589052000,Apache-2.0,f-droid
+com.awagam.android,,"DNS & Hosts,Security",com.awagam.android_6.apk,4096700,7f80153a81d196ad1dc88fabfc91dc286b35904303578a915bde02112dc58706,6,28,1793758621348,GPL-3.0-or-later,f-droid
+com.byterdevs.rsswidget,,"Internet,News",com.byterdevs.rsswidget_15.apk,4463024,e2c0c5d2a1194d26c6cfd78de80317ce5144509e3af1db1f6c6769bf32978c28,15,28,1794605873499,Apache-2.0,f-droid
+com.certified.audionote,,Multimedia,com.certified.audionote_7.apk,7468236,30aaadda2dc0d81cab57be43ae7ac13fc5eaa027084b379a270d1c8b7b773485,7,21,1685141371000,Apache-2.0,f-droid
+com.chenyifaer.fafarunner,,Action Game,com.chenyifaer.fafarunner_397.apk,36242899,6180946aa79d2d3b5aebccdcf0ba5884add918439a52322beebb63bc0e43abd4,397,24,1786433443658,MIT,f-droid
+com.chmouel.noisetimer,,"Ambient Sound,Timer",com.chmouel.noisetimer_3.apk,1369045,15183b0836b05c226610759250ecd4c578c0884babdc9f41d904d63b6dc4df7f,3,26,1793273970519,MIT,f-droid
+com.daklok.biblelockscreen,,"Religion,System",com.daklok.biblelockscreen_14.apk,13609950,a8398b30735ab837555e32e4f419f16fc019cbef8af2031febe3b911c29c59ed,14,24,1791325491585,Apache-2.0,f-droid
+com.dosse.airpods,,"Connectivity,Multimedia,System",com.dosse.airpods_24.apk,3420511,1f8a6f7b8f09aafde2b64b49bbc4e04e77501b6f68fd371597b1872b9f8c5717,24,26,1759396024000,GPL-3.0-only,f-droid
+com.elasticrock.keepscreenon,,System,com.elasticrock.keepscreenon_63.apk,3157720,8182f3056b183837f800c91306ed45a5319415feb948695ea76c8a30d7080f86,63,24,1792937874709,GPL-3.0-only,f-droid
+com.emacberry.uuid0xfd6fscan,,Connectivity,com.emacberry.uuid0xfd6fscan_9117.apk,2661316,1319afd0c97d5da0c4542a840fc924aa61537d0b5de2f3a5b2fe6ae6c00aab53,9117,23,1622246400000,GPL-3.0-or-later,f-droid
+com.etesync.syncadapter,,"Calendar & Agenda,Internet,Security,System",com.etesync.syncadapter_20700.apk,11753439,1ba72af98c30a790a5925f4e59493922efd7109e3b2bffe6510fb6b6671d7be8,20700,21,1773048756000,GPL-3.0-only,f-droid
+com.example.flutter_http_server,,Connectivity,com.example.flutter_http_server_40.apk,21749867,69c2d41b6f2e288cacaddc5b9f53282f3380f40c611e4f1012bdf55c01d3c877,40,16,1713613068000,MIT,f-droid
+com.example.photoswooper,,"Gallery,Graphics",com.example.photoswooper_23.apk,16596256,39dcf455e99c74c36da30df06e360cb73c1fb1f3653906bb1161adc605167450,23,24,1773048756000,AGPL-3.0-only,f-droid
+com.example.regis_cat,,Navigation,com.example.regis_cat_1.apk,5397111,d0ea53e8f72ac0eac3c5a06957f126cc54413b0d16c7d190275d199c41b2431c,1,16,1645488000000,GPL-3.0-or-later,f-droid
+com.flyboybyte.dragtree,,Sport Game,com.flyboybyte.dragtree_184.apk,33897260,af8b59586d97dce92888ba65bb364dc68882b07904d66d3e04cbb14bbe9cc668,184,24,1792694692892,MIT,f-droid
+com.gianlu.aria2app,,Download,com.gianlu.aria2app_231.apk,27228871,d5a47f7fc4778898da0abda2af1fa60f247719ae539cba3ad181e7dcd8ac8eed,231,21,1753369515000,GPL-3.0-only,f-droid
+com.github.librerandonaut.librerandonaut,,Science & Education,com.github.librerandonaut.librerandonaut_2.apk,5046241,f8d6db25c65a9a1dab51c03ef7a165853b64a7dab2950707068d944fb776480d,2,24,1700258922000,GPL-3.0-only,f-droid
+com.homelab.app,,System,com.homelab.app_42.apk,12221678,5adc1be090b2e3d7365716d7ee5544231a3caef7e2ed1b6ad4b2cb095b1d216e,42,26,1793128376262,Apache-2.0,f-droid
+com.jmstudios.chibe,,Timer,com.jmstudios.chibe_5.apk,3900542,0fb2c88d217d4eeb1db1dd0eaf3b8c76852a82f762bad197849d68faa22cfd57,5,14,1774513577219,GPL-3.0-or-later,f-droid
+com.k2040.escaagnellis,,"Diet,Health Manager",com.k2040.escaagnellis_41.apk,14047511,4220401328e92a0a71eb701f41efe63e90bc9137eb8cf473104ae8f6685708c6,41,26,1788162285996,GPL-3.0-only,f-droid
+com.lesspass.android,,"Password & 2FA,Security",com.lesspass.android_900800704.apk,23359138,e6222c89a1b447e0519a49c6e403f94034c678d96a20245d7b0084a2d7593412,900800704,24,1743845297000,GPL-3.0-only,f-droid
+com.louis.app.cavity,,Inventory,com.louis.app.cavity_43.apk,13412128,a28683eac7747bde81a36186842c45a9f59c203cd3dd6370d03f40ebef2ae05b,43,24,1772364551000,GPL-3.0-only,f-droid
+com.mattmaniak.queueToDo,,"Development,Task",com.mattmaniak.queueToDo_6.apk,18267366,1e9cdd9653305254d2191c862f83842549def0c4a060c51ad3d739f0316b9c55,6,16,1609977600000,MIT,f-droid
+com.megamaced.nccollectives,,Note,com.megamaced.nccollectives_45.apk,5191515,c12ae2ae1d87e77b940bc33d087bd9957ca0e459982b7139651dc1191ba00ba6,45,29,1794605873499,AGPL-3.0-only,f-droid
+com.mostafa.brickblast,,Casual Game,com.mostafa.brickblast_10.apk,3035061,8da3cce4630c904e4e760d78b3d4c130edd86bed4a4b50fd4751da9224bfeb54,10,26,1788077682406,MIT,f-droid
+com.nicolasbrailo.vlcfreemote,,"Multimedia,Remote Controller",com.nicolasbrailo.vlcfreemote_15.apk,1580034,7dee9322637d62de45255c23232437b0d6f58baafa771c08cd47395df5fcf93b,15,15,1612051200000,GPL-3.0-or-later,f-droid
+com.nima.wikianime,,"Internet,Reading",com.nima.wikianime_2.apk,5687784,5e8226002b28e6f4949e79d5818a8f354f595629f5f2e0910c53f2379c9f2af3,2,21,1675401687000,MIT,f-droid
+com.nitish.privacyindicator,,"Security,System",com.nitish.privacyindicator_8.apk,2184331,68303228dd006eaef7803b3d481ed7072b3b42062676101381312c07de35a576,8,24,1626307200000,MIT,f-droid
+com.omaawr.tuisku,,Note,com.omaawr.tuisku_29.apk,7243862,7c26fe5a006cab1f66dc0fc78cf6f57a48e86e306e7e292b0efc3c2dcfbeaa7a,29,28,1794400892596,GPL-3.0-only,f-droid
+com.philkes.notallyx,,"Note,Task,Writing",com.philkes.notallyx_71140.apk,14621709,aae56d6be2a3dff87d28faa4c3a7b33072ad22871804e7e69e75912ff987ce33,71140,24,1793414730321,GPL-3.0-only,f-droid
+com.rk.xededitor,,"Text Editor,Writing",com.rk.xededitor_107.apk,24551656,83a2a33efb2fb91d5e4c625c895c3d50dce7ebecda240421ba5935e594e8e14c,107,26,1790446471365,GPL-3.0-only,f-droid
+com.rtbishop.look4sat,,Science & Education,com.rtbishop.look4sat_449.apk,7973439,2b6b840092abc2425ba91a693208960034cd644759ec37bd9a6e0f5746bb11de,449,24,1791945534915,GPL-3.0-or-later,f-droid
+com.sanzoghenzo.markdownr,,"Note,Reading,Writing",com.sanzoghenzo.markdownr_13.apk,23784031,e29d42f11f1455c68d6c8f3a38d7f3aa283d69a04968ffe73002ae8cdc44b21e,13,21,1756081803000,MIT,f-droid
+com.serwylo.babydots,,Multimedia,com.serwylo.babydots_11000.apk,15849310,582d536d0aa435b5be64b04337b33750372192e49cf55ccbe39369770eabbedd,11000,22,1750294008000,GPL-3.0-only,f-droid
+com.shinydiscoballsdev.kifossk,,"Internet,System",com.shinydiscoballsdev.kifossk_9.apk,2721234,992b9ca918278ddcf1a6329b599d99028e03f3cadba642138cfdd3ec56711f31,9,24,1793128376262,MIT,f-droid
+com.sidhant.nonogram,,Puzzle Game,com.sidhant.nonogram_103.apk,8690457,cda8d60681c0ee4a8f8116621177984ed486eb6aa10de0d6d098036c0f79b145,103,24,1793128376262,GPL-3.0-only,f-droid
+com.simplytranslate_mobile,,"Reading,Science & Education",com.simplytranslate_mobile_13.apk,21566624,f517c97fbc73db92e23670e32b770729764add3e222b57ab24a51aa910152b1d,13,21,1712917474000,GPL-3.0-or-later,f-droid
+com.streetwriters.notesnook,,"Internet,Note,Task,Writing",com.streetwriters.notesnook_15594.apk,40053928,0acb74d62d09a53507a06f75bbf009c2799b3fdd3bf945bae66d5fcbedce2cc5,15594,24,1789093493783,GPL-3.0-only,f-droid
+com.techtrest.privamatic,,Security,com.techtrest.privamatic_10.apk,3438282,33a076998166b76bca5bebb1c96d43d49c35bab690ad13bbaf995b4309f5f840,10,26,1793273970519,GPL-3.0-only,f-droid
+com.trudido.app,,"Note,Task",com.trudido.app_2026.apk,32332511,80a173a967653849ed4679d61fdabb7af067d8ecc02c8050160323a06c2286a6,2026,24,1778058151118,GPL-3.0-or-later,f-droid
+com.vakarux.instadownload,,"Download,Internet",com.vakarux.instadownload_22.apk,1714536,d6e6ccdd05340794969225c506681b1e806dbb453499ee45ba39014ed0276624,22,24,1793758621348,GPL-3.0-only,f-droid
+com.vayunmathur.games.alchemist,,Casual Game,com.vayunmathur.games.alchemist_20260804.apk,4813009,88a0ac6f06e9c57f25977ebcfd49081d2e909137619b5359246e5bd1411c74f1,20260804,31,1786324967362,GPL-3.0-only,f-droid
+com.wbpxre150.unjumbleapp,,Word Game,com.wbpxre150.unjumbleapp_2.apk,8173162,d19af34d8f1c9aee6e0cf88822d033bd358cea005c7f8803d5e90278c7e0eda1,2,24,1746923649000,MIT,f-droid
+com.z3itt.feels,,Mental Health,com.z3itt.feels_5.apk,17769607,22abe8813ce02950b7ad23227851b6f3c7f16c46a0ffead17736cef5f8793f0f,5,26,1790203130198,GPL-3.0-or-later,f-droid
+com.zaelio.app,,Workout,com.zaelio.app_11.apk,5626237,0a2c1aef3d24d017404b072092d910a0baa292e952c27221388712f0ed1e974a,11,23,1791152576510,MIT,f-droid
+de.com.quaap.primary,,"Educational Game,Science & Education",de.com.quaap.primary_331.apk,2115443,0e28dc60f3169eb5b09fbaf53753a77604955da890cb3473ef777887d7fe062c,331,19,1615420800000,GPL-3.0-or-later,f-droid
+de.devmil.muzei.bingimageofthedayartsource,,"Multimedia,Wallpaper",de.devmil.muzei.bingimageofthedayartsource_18.apk,2753214,af5cc1a85bd7c1f667afaea5c349ba6707e3ab56a01ffe68db2059daee899892,18,19,1753369805000,Apache-2.0,f-droid
+de.duenndns.gmdice,,Dice,de.duenndns.gmdice_11.apk,1760517,4af3afcce636d343ccbb9696033b6e670bcdcb94f267c3251e733bc3a2af6caa,11,11,1768558352000,GPL-2.0-only,f-droid
+de.radiozeit.freiesradio.fdroid,,"Podcast,Radio",de.radiozeit.freiesradio.fdroid_233.apk,24263347,2c7e940e1ec8b25964e476617791de847cb7506e5baf0d91c1adab16fdacff0d,233,21,1788747293665,GPL-3.0-only,f-droid
+de.schildbach.wallet_test,,Wallet,de.schildbach.wallet_test_110400_58dcd8a.apk,3440345,bb049b4dd1c5d6554e631fa7dac48b79272d5855614f8ceecf420b2574dfcbd8,110400,28,1777446141756,GPL-3.0-only,f-droid
+de.yazo_games.mensaguthaben,,Connectivity,de.yazo_games.mensaguthaben_18.apk,1630596,4f6e56e40271c995b5afb8c21a3be20beecdffd66943cd77a15d7fd7d2d326f5,18,14,1721986816000,GPL-3.0-only,f-droid
+dev.hloth.zaragoza_tarjeta_bus,,Public Transport,dev.hloth.zaragoza_tarjeta_bus_5.apk,1204885,0a44d03695fdfc3af75172ef8c7e1b8d13553994c26985b412f116868fac2120,5,26,1791325491585,MIT,f-droid
+dev.nemeyes.ncarousel,,Wallpaper,dev.nemeyes.ncarousel_1111.apk,17784305,d62ce104eeffbc2d6f8b4c6cabdf90829ef5672b9d221b1a0a6ade2fdd9f84e3,1111,26,1794605873499,AGPL-3.0-or-later,f-droid
+eu.jonahbauer.qed.fdroid,,Internet,eu.jonahbauer.qed.fdroid_10.apk,6169109,70044b88ef0cb1650560d657848bf9fa6a470b8854bcf1c72336eb4455e16399,10,24,1761241626000,MIT,f-droid
+fi.kroon.vadret,,"Internet,Weather",fi.kroon.vadret_29.apk,3975132,b26ce0112ce22818296dbe19d2e83ae83155b2675a1ac4fe07cdbdf040b383bf,29,21,1608768000000,Apache-2.0,f-droid
+fr.jnda.android.flashalert,,"Alarm Clock,Notification,Phone & SMS",fr.jnda.android.flashalert_23384379.apk,2596791,324771032cce222b56fb17814a5cffbf390e4cb84608c0b56a2d9f7e057968c4,23384379,24,1794187083701,GPL-3.0-only,f-droid
+info.metadude.android.protocolberg.schedule,,Schedule,info.metadude.android.protocolberg.schedule_109.apk,6823760,dfebb1bfeb82591b6bcff1f289f4584c077c7a4361381f53d63fe820a51d07ad,109,21,1749987508000,Apache-2.0,f-droid
+io.github.mkckr0.audio_share_app,,"Connectivity,Multimedia",io.github.mkckr0.audio_share_app_3004.apk,2481893,77cc93d32a3e6b6117b9c202ff5be69082ea5711087c23e6877cef5ac4a471b4,3004,23,1741745520000,Apache-2.0,f-droid
+io.gitlab.derjosef.jigsaw,,Puzzle Game,io.gitlab.derjosef.jigsaw_10302.apk,18582408,157966586ee135b7615b7fb71d5d6776cc7a71e3e35966f67e7f64aade78fc33,10302,21,1771251524000,GPL-3.0-or-later,f-droid
+io.gitlab.meckez.concertdiary,,"Calendar & Agenda,Writing",io.gitlab.meckez.concertdiary_6.apk,5619933,0403c4a3b6e1565a35af0668d6e11c018609fa7fda2af40f81137a059b89aa6b,6,27,1782865837367,GPL-3.0-only,f-droid
+io.spaceapi.community.myhackerspace,,Internet,io.spaceapi.community.myhackerspace_109.apk,1068383,367a67a487fb40b3432449690106ec0ea20cb130ea0a252bc15bc0af98d91bee,109,26,1752243715000,GPL-3.0-only,f-droid
+it.livetempo.app,,Music Practice Tool,it.livetempo.app_13.apk,3235592,4a285ebb2c8607c5fbeccf2edf532c66d961996d6183cbdf573924012ad291b9,13,23,1792083575173,MIT,f-droid
+m.co.rh.id.a_flash_deck,,Science & Education,m.co.rh.id.a_flash_deck_65.apk,11045491,b6ff2bb7fdf481d2a833aaf345917a40b4904fbc2debb5a86510b1e2bb4eb7a6,65,23,1794605873499,GPL-3.0-only,f-droid
+me.billdietrich.fake_contacts,,Security,me.billdietrich.fake_contacts_4.apk,17591978,2296d95a506b66cdfbcaf8d5cf52df98fac8e9ef4250649800db98116862d9d7,4,16,1617753600000,MIT,f-droid
+net.ebt.muzei.miyazaki,,"Multimedia,Wallpaper",net.ebt.muzei.miyazaki_320.apk,2369806,7f6c6d4a4b1990c973feccbcf0cccc0e381ef7572df636a4231f2d44719b5455,320,19,1613347200000,Apache-2.0,f-droid
+net.toload.main.hd,,"Keyboard & IME,System",net.toload.main.hd_760.apk,4217469,770cb76a817959286e495947794e9cfc75b49487756708723832b0ad5dc6a823,760,21,1786965289566,GPL-3.0-only,f-droid
+now.abhi.graycie,,System,now.abhi.graycie_4.apk,8506439,09fcc849b3f4a15c402edabada7a7fa3f035ecf5e5abf073418e9c730fc63f1a,4,26,1791451374417,GPL-3.0-or-later,f-droid
+om.sstvencoder,,Connectivity,om.sstvencoder_35.apk,2903086,18998f1d68a3546c1f917e6d4607e2227380a7956c72a4dfa81215a473b27ff6,35,23,1787822567124,Apache-2.0,f-droid
+one.scarecrow.games.OPMT,,Board Game,one.scarecrow.games.OPMT_1.apk,2587091,eef8f1d12d5700abd7b540a9b3ebbf35a36a96d963bd9b230acdf30527cd5692,1,20,1626739200000,GPL-3.0-only,f-droid
+org.decsync.cc,,"Cloud Storage & File Sync,System",org.decsync.cc_35.apk,7652496,38fd45a240fa59613fd41ef0f19e88fe1d15ff110166cd70bb2031cbd5741b1a,35,21,1641081600000,GPL-3.0-only,f-droid
+org.elijaxapps.androidxmrigminer,Android XMRig Miner,Wallet,org.elijaxapps.androidxmrigminer_5.apk,7369147,7ad4b182757b4e177c2e27975764cc0e94273076283e6c881e2b1d8cdc149b7c,5,23,1541894400000,GPL-3.0-or-later,f-droid
+org.roto,,Calendar & Agenda,org.roto_6.apk,5547325,23ef9800ce88f93f037d656eb383409a78462b485e7c137fe3ab04b769ad1e2e,6,24,1781424275551,Apache-2.0,f-droid
+org.smssecure.smssecure,,"Phone & SMS,Security",org.smssecure.smssecure_211.apk,13947736,f3fbe2887e8d394adc80567420928e5edb3795ff0ecf497b0ec4aad499fcffe7,211,14,1567036800000,GPL-3.0-only,f-droid
+org.studip.unofficial_app,,"Science & Education,Voice & Video Chat",org.studip.unofficial_app_16.apk,2658919,b9dac25f375a8b2aa934f461cf8dcebd36d5db60ac8f25163d805fec4e2a3c32,16,21,1635292800000,GPL-3.0-only,f-droid
+org.sublaky.player,,Local Media Player,org.sublaky.player_8.apk,3234444,4e51e26c582f1c089a3d226354ec334dc2f2f16ac9ad11214b7ae591aabcd98c,8,26,1793985223464,MIT,f-droid
+org.xolatgames.burgers,,"Action Game,Platformer Game",org.xolatgames.burgers_7.apk,29637388,8f983e8bdac44ec9d2ec69cbe7ad5e5e881005511440a618b6de35def7bdc17b,7,24,1784466887877,GPL-3.0-only,f-droid
+tech.brianrayburn.csv_editor,,Writing,tech.brianrayburn.csv_editor_13.apk,16342224,04ba4e3e84d891d49e1c3462aae8164e2841f839b30795c5dbd33bfdafdea11f,13,24,1775113141152,GPL-3.0-only,f-droid
+ua.acclorite.book_story,,"Ebook Reader,Reading",ua.acclorite.book_story_14.apk,27921420,b0b6ace124be6461c83f4f4124833b13fe42b4cd7461aaef465f67baa4b4719d,14,26,1763114848000,GPL-3.0-only,f-droid
+ua.gardenapple.trylbry,,"Multimedia,Online Media Player",ua.gardenapple.trylbry_7.apk,4097240,3303196ae1543f47bfa83eddd8902e9ab158cc53d776f54b26ceec912ecb4052,7,16,1631145600000,GPL-3.0-only,f-droid
+uk.co.yahoo.p1rpp.secondsclock,,Clock,uk.co.yahoo.p1rpp.secondsclock_88.apk,2910473,2c105997fab862cce1aee6cc656002382220db60c8c78b123d15119fb40af028,88,26,1795195026044,GPL-3.0-or-later,f-droid

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Test-bed network security config.
+
+  IMPORTANT: the debug-overrides block does NOT inherit cleartextTrafficPermitted
+  from base-config. When a debug-overrides block is present the platform
+  evaluates cleartext against that block, which falls back to the targetSdk
+  default (blocked for targetSdk 28 and above). The probe APK is debug-signed and
+  debuggable="true", so debug-overrides is the block that applies at run time.
+  Without an explicit cleartextTrafficPermitted="true" here, every plain HTTP
+  request is rejected before it ever reaches WebView.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+            <certificates src="@raw/lab_ca" />
+        </trust-anchors>
+    </base-config>
+    <debug-overrides cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+            <certificates src="@raw/lab_ca" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

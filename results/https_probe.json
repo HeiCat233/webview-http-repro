@@ -1,0 +1,38 @@
+{
+  "origins_total": 2,
+  "origins_upgradable": 0,
+  "upgradable_pct": 0.0,
+  "ci95": [
+    0.0,
+    65.76
+  ],
+  "paper_value_pct": 66.13,
+  "method": "origin-level HTTPS reachability (GET https://<host>/)",
+  "caveat": "Paper measures per-URL upgrade feasibility across 25,186 dynamically analysed apps. This run measures per-origin reachability for the http:// constants recoverable from the static corpus, so the two numbers are not directly comparable; only the direction of the finding is.",
+  "origins": [
+    {
+      "host": "help",
+      "url": "https://help/",
+      "handshake": false,
+      "status": null,
+      "upgradable": false,
+      "error": "ConnectionError",
+      "detail": "HTTPSConnectionPool(host='help', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='help', port=443): Failed to r",
+      "referenced_by": [
+        "org.studip.unofficial_app_16.apk"
+      ]
+    },
+    {
+      "host": "localhost",
+      "url": "https://localhost/",
+      "handshake": false,
+      "status": null,
+      "upgradable": false,
+      "error": "ConnectionError",
+      "detail": "HTTPSConnectionPool(host='localhost', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='localhost', port=443): Fa",
+      "referenced_by": [
+        "com.rk.xededitor_107.apk"
+      ]
+    }
+  ]
+}

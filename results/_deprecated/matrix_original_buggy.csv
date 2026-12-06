@@ -1,0 +1,7 @@
+cid,mode,context,probe,outcome,evidence,events
+core-A-https_page-top,A,https_page,top,https,https request observed,3
+core-A-https_page-img,A,https_page,img,blocked,error events: 1,4
+core-A-https_page-script,A,https_page,script,plaintext,http request observed,4
+core-A-https_page-css,A,https_page,css,plaintext,http request observed,4
+core-A-https_page-audio,A,https_page,audio,blocked,error events: 1,4
+core-A-https_page-iframe,A,https_page,iframe,plaintext,http request observed,4

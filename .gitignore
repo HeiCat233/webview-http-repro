@@ -1,0 +1,28 @@
+# ---- build artefacts -------------------------------------------------------
+build/
+*.apk
+*.idsig
+*.part
+__pycache__/
+*.pyc
+
+# ---- corpus ----------------------------------------------------------------
+# 98 APKs / ~944 MB are kept locally; only the provenance metadata is tracked.
+corpus/apks/*.apk
+corpus/index-v1.json
+corpus/manifest_dump/
+
+# ---- secrets and machine-local state --------------------------------------
+# testbed/server/make_cert.py regenerates these; never commit the CA private key.
+testbed/server/certs/
+*.jks
+*.keystore.bak
+
+# ---- run outputs that are not worth versioning -----------------------------
+results/server_hits.jsonl
+
+# ---- editor / OS -----------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
