@@ -1,193 +1,290 @@
 {
   "corpus": {
-    "apks": 98,
-    "parsed": 98,
+    "apks": 285,
+    "parsed": 285,
     "success_rate_pct": 100.0,
-    "with_webview": 26,
-    "with_webview_pct": 26.53,
-    "with_webview_all_allowed": 5
+    "with_webview": 85,
+    "with_webview_pct": 29.82,
+    "with_webview_all_allowed": 13
   },
   "policy": {
     "all_allowed": {
-      "n": 11,
-      "of": 98,
-      "pct": 11.22,
+      "n": 33,
+      "of": 285,
+      "pct": 11.58,
       "ci95": [
-        6.38,
-        18.99
+        8.36,
+        15.82
       ]
     },
     "any_allowed": {
-      "n": 11,
-      "of": 98,
-      "pct": 11.22,
+      "n": 33,
+      "of": 285,
+      "pct": 11.58,
       "ci95": [
-        6.38,
-        18.99
+        8.36,
+        15.82
       ]
     },
     "all_blocked": {
-      "n": 86,
-      "of": 98,
-      "pct": 87.76,
+      "n": 251,
+      "of": 285,
+      "pct": 88.07,
       "ci95": [
-        79.81,
-        92.85
+        83.79,
+        91.34
       ]
     },
     "unknown": {
       "n": 1,
-      "of": 98,
-      "pct": 1.02,
+      "of": 285,
+      "pct": 0.35,
       "ci95": [
-        0.18,
-        5.56
+        0.06,
+        1.96
       ]
     },
     "malformed_cleartext_values": [],
     "explicit_nsc": 1,
-    "webview_ignores_attr_for_targetsdk_lt_26": 1
+    "webview_ignores_attr_for_targetsdk_lt_26": 7
   },
   "mcp_among_all_allowed_webview": {
-    "denominator": 5,
+    "denominator": 13,
     "calls_setMixedContentMode": {
-      "n": 0,
-      "of": 5,
-      "pct": 0.0,
+      "n": 1,
+      "of": 13,
+      "pct": 7.69,
       "ci95": [
-        0.0,
-        43.45
+        1.37,
+        33.31
       ]
     },
     "A_or_C": {
       "n": 0,
-      "of": 5,
+      "of": 13,
       "pct": 0.0,
       "ci95": [
         0.0,
-        43.45
+        22.81
       ]
     },
     "A": {
       "n": 0,
-      "of": 5,
+      "of": 13,
       "pct": 0.0,
       "ci95": [
         0.0,
-        43.45
+        22.81
       ]
     },
     "C": {
       "n": 0,
-      "of": 5,
+      "of": 13,
       "pct": 0.0,
       "ci95": [
         0.0,
-        43.45
+        22.81
       ]
     }
   },
   "mcp_among_all_webview": {
-    "denominator": 26,
+    "denominator": 85,
     "calls_setMixedContentMode": {
-      "n": 3,
-      "of": 26,
-      "pct": 11.54,
+      "n": 15,
+      "of": 85,
+      "pct": 17.65,
       "ci95": [
-        4.0,
-        28.98
+        11.0,
+        27.1
       ]
     },
     "A": {
-      "n": 3,
-      "of": 26,
-      "pct": 11.54,
+      "n": 9,
+      "of": 85,
+      "pct": 10.59,
       "ci95": [
-        4.0,
-        28.98
+        5.67,
+        18.91
       ]
     },
     "N": {
-      "n": 1,
-      "of": 26,
-      "pct": 3.85,
+      "n": 3,
+      "of": 85,
+      "pct": 3.53,
       "ci95": [
-        0.68,
-        18.89
+        1.21,
+        9.87
       ]
     },
     "C": {
-      "n": 1,
-      "of": 26,
-      "pct": 3.85,
+      "n": 5,
+      "of": 85,
+      "pct": 5.88,
       "ci95": [
-        0.68,
-        18.89
+        2.54,
+        13.04
       ]
     }
   },
   "data_loading_among_all_allowed_webview": {
-    "denominator": 5,
+    "denominator": 13,
     "loadData": {
-      "n": 1,
-      "of": 5,
-      "pct": 20.0,
+      "n": 2,
+      "of": 13,
+      "pct": 15.38,
       "ci95": [
-        3.62,
-        62.45
+        4.33,
+        42.24
       ]
     },
     "loadDataWithBaseURL": {
-      "n": 0,
-      "of": 5,
-      "pct": 0.0,
+      "n": 3,
+      "of": 13,
+      "pct": 23.08,
       "ci95": [
-        0.0,
-        43.45
+        8.18,
+        50.26
       ]
     },
     "non_https_base_url": {
-      "n": 0,
-      "of": 5,
-      "pct": 0.0,
+      "n": 3,
+      "of": 13,
+      "pct": 23.08,
       "ci95": [
-        0.0,
-        43.45
+        8.18,
+        50.26
       ]
     },
-    "base_scheme_counts": {}
+    "base_scheme_counts": {
+      "unknown": 3,
+      "empty": 2
+    }
   },
   "capabilities_among_all_webview": {
-    "denominator": 26,
+    "denominator": 85,
     "javascript_interface": {
-      "n": 3,
-      "of": 26,
-      "pct": 11.54,
+      "n": 16,
+      "of": 85,
+      "pct": 18.82,
       "ci95": [
-        4.0,
-        28.98
-      ]
+        11.93,
+        28.41
+      ],
+      "called_n": 16,
+      "called_pct": 18.82,
+      "unresolved_arguments": 0,
+      "note": "set_true counts apps whose argument resolved to a literal true; called_n counts apps that invoke the API regardless of argument resolution. The difference is unresolved_arguments."
     },
     "universal_file_access": {
-      "n": 0,
-      "of": 26,
-      "pct": 0.0,
+      "n": 2,
+      "of": 85,
+      "pct": 2.35,
       "ci95": [
-        0.0,
-        12.87
-      ]
+        0.65,
+        8.18
+      ],
+      "called_n": 11,
+      "called_pct": 12.94,
+      "unresolved_arguments": 12,
+      "note": "set_true counts apps whose argument resolved to a literal true; called_n counts apps that invoke the API regardless of argument resolution. The difference is unresolved_arguments."
     },
     "js_enabled": {
-      "n": 9,
-      "of": 26,
-      "pct": 34.62,
+      "n": 31,
+      "of": 85,
+      "pct": 36.47,
       "ci95": [
-        19.41,
-        53.78
-      ]
+        27.03,
+        47.08
+      ],
+      "called_n": 70,
+      "called_pct": 82.35,
+      "unresolved_arguments": 50,
+      "note": "set_true counts apps whose argument resolved to a literal true; called_n counts apps that invoke the API regardless of argument resolution. The difference is unresolved_arguments."
+    }
+  },
+  "argument_resolution": {
+    "loadUrl": {
+      "calls": 254,
+      "resolved": 45,
+      "absent": 209,
+      "unparsed": 0,
+      "unparsed_pct": 0.0,
+      "absent_pct": 82.28
+    },
+    "js": {
+      "calls": 100,
+      "resolved": 51,
+      "absent": 49,
+      "unparsed": 0,
+      "unparsed_pct": 0.0,
+      "absent_pct": 49.0
+    },
+    "loadDataWithBaseURL": {
+      "calls": 37,
+      "resolved": 33,
+      "absent": 4,
+      "unparsed": 0,
+      "unparsed_pct": 0.0,
+      "absent_pct": 10.81
+    },
+    "mcp": {
+      "calls": 30,
+      "resolved": 21,
+      "absent": 9,
+      "unparsed": 0,
+      "unparsed_pct": 0.0,
+      "absent_pct": 30.0
+    },
+    "bridge": {
+      "calls": 42,
+      "resolved": 4,
+      "absent": 38,
+      "unparsed": 0,
+      "unparsed_pct": 0.0,
+      "absent_pct": 90.48
+    },
+    "universal": {
+      "calls": 15,
+      "resolved": 4,
+      "absent": 11,
+      "unparsed": 0,
+      "unparsed_pct": 0.0,
+      "absent_pct": 73.33
+    },
+    "loadData": {
+      "calls": 17,
+      "resolved": 3,
+      "absent": 14,
+      "unparsed": 0,
+      "unparsed_pct": 0.0,
+      "absent_pct": 82.35
+    },
+    "file_from_file": {
+      "calls": 11,
+      "resolved": 5,
+      "absent": 6,
+      "unparsed": 0,
+      "unparsed_pct": 0.0,
+      "absent_pct": 54.55
     }
   },
   "per_app_policy": [
+    {
+      "apk": "agrigolo.opendrummer_3.apk",
+      "package": "agrigolo.opendrummer",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "ai.privatebydesign.albi_143.apk",
+      "package": "ai.privatebydesign.albi",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
     {
       "apk": "alt.nainapps.sharepaste.fdroid_1734722268.apk",
       "package": "alt.nainapps.sharepaste.fdroid",
@@ -213,9 +310,41 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "app.reading.stoic.stoicreading2_77.apk",
+      "package": "app.reading.stoic.stoicreading2",
+      "target_sdk": 34,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "au.id.colby.nfcquicksettings_20.apk",
+      "package": "au.id.colby.nfcquicksettings",
+      "target_sdk": 37,
+      "uses_cleartext_raw": "false",
+      "state": "all_blocked",
+      "reason": "usesCleartextTraffic=false/0"
+    },
+    {
+      "apk": "barilyuk.batterytemperature_5.apk",
+      "package": "barilyuk.batterytemperature",
+      "target_sdk": 33,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "be.humanoids.webthingify_2.apk",
       "package": "be.humanoids.webthingify",
       "target_sdk": 28,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "be.knars.netflixtoimdb_6.apk",
+      "package": "be.knars.netflixtoimdb",
+      "target_sdk": 30,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
@@ -253,6 +382,22 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "ca.leradar.app_10.apk",
+      "package": "ca.leradar.app",
+      "target_sdk": 36,
+      "uses_cleartext_raw": "false",
+      "state": "all_blocked",
+      "reason": "usesCleartextTraffic=false/0"
+    },
+    {
+      "apk": "ca.ramzan.delist_3.apk",
+      "package": "ca.ramzan.delist",
+      "target_sdk": 31,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "ca.rmen.android.poetassistant_113201.apk",
       "package": "ca.rmen.android.poetassistant",
       "target_sdk": 36,
@@ -269,12 +414,60 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "cat.mvmike.minimalcalendarwidget_98.apk",
+      "package": "cat.mvmike.minimalcalendarwidget",
+      "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "ch.abertschi.adfree_50.apk",
+      "package": "ch.abertschi.adfree",
+      "target_sdk": 27,
+      "uses_cleartext_raw": null,
+      "state": "all_allowed",
+      "reason": "targetSdk < 28 and attribute absent: cleartext default on"
+    },
+    {
       "apk": "ch.abertschi.waterme.water_me_8.apk",
       "package": "ch.abertschi.waterme.water_me",
       "target_sdk": 31,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "ch.bailu.aat_45.apk",
+      "package": "ch.bailu.aat",
+      "target_sdk": 33,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "ch.famoser.mensa_73.apk",
+      "package": "ch.famoser.mensa",
+      "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "ch.thgoebel.spartathlonapp_11.apk",
+      "package": "ch.thgoebel.spartathlonapp",
+      "target_sdk": 28,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "cloud.valetudo.companion_16.apk",
+      "package": "cloud.valetudo.companion",
+      "target_sdk": 36,
+      "uses_cleartext_raw": "true",
+      "state": "all_allowed",
+      "reason": "usesCleartextTraffic=true"
     },
     {
       "apk": "co.timsmart.vouchervault_29.apk",
@@ -306,7 +499,63 @@
       "target_sdk": 36,
       "uses_cleartext_raw": "true",
       "state": "all_allowed",
-      "reason": "usesCleartextTraffic is not a blocking token (lenient parse)"
+      "reason": "usesCleartextTraffic=true"
+    },
+    {
+      "apk": "com.agateau.tinywheels.android_33.apk",
+      "package": "com.agateau.tinywheels.android",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.ah.taplock_23.apk",
+      "package": "com.ah.taplock",
+      "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.alaskalinuxuser.hourglass_6.apk",
+      "package": "com.alaskalinuxuser.hourglass",
+      "target_sdk": 24,
+      "uses_cleartext_raw": null,
+      "state": "all_allowed",
+      "reason": "targetSdk < 26: WebView ignores usesCleartextTraffic"
+    },
+    {
+      "apk": "com.androidcrypt_16.apk",
+      "package": "com.androidcrypt",
+      "target_sdk": 36,
+      "uses_cleartext_raw": "false",
+      "state": "all_blocked",
+      "reason": "usesCleartextTraffic=false/0"
+    },
+    {
+      "apk": "com.andsi.airlyrics_21.apk",
+      "package": "com.andsi.airlyrics",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.antivocale.app_514.apk",
+      "package": "com.antivocale.app",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.antoinelabpixel.boxingclock_4.apk",
+      "package": "com.antoinelabpixel.boxingclock",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
       "apk": "com.anysoftkeyboard.languagepack.dutch_oss_6158.apk",
@@ -341,8 +590,64 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "com.anysoftkeyboard.languagepack.serbian_oss_6158.apk",
+      "package": "com.anysoftkeyboard.languagepack.serbian_oss",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.anysoftkeyboard.languagepack.spain_6158.apk",
+      "package": "com.anysoftkeyboard.languagepack.spain",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.anysoftkeyboard.languagepack.thai_6158.apk",
+      "package": "com.anysoftkeyboard.languagepack.thai",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.anysoftkeyboard.theme.three_d_6158.apk",
+      "package": "com.anysoftkeyboard.theme.three_d",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.app.dockeep_5.apk",
+      "package": "com.app.dockeep",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "com.awagam.android_6.apk",
       "package": "com.awagam.android",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.baldo.babymonito_8.apk",
+      "package": "com.baldo.babymonito",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.brokenpip3.fatto_30.apk",
+      "package": "com.brokenpip3.fatto",
       "target_sdk": 36,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
@@ -354,7 +659,15 @@
       "target_sdk": 36,
       "uses_cleartext_raw": "true",
       "state": "all_allowed",
-      "reason": "usesCleartextTraffic is not a blocking token (lenient parse)"
+      "reason": "usesCleartextTraffic=true"
+    },
+    {
+      "apk": "com.carriez.flutter_hbb_105030003.apk",
+      "package": "com.carriez.flutter_hbb",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
       "apk": "com.certified.audionote_7.apk",
@@ -370,12 +683,28 @@
       "target_sdk": 36,
       "uses_cleartext_raw": "true",
       "state": "all_allowed",
-      "reason": "usesCleartextTraffic is not a blocking token (lenient parse)"
+      "reason": "usesCleartextTraffic=true"
     },
     {
       "apk": "com.chmouel.noisetimer_3.apk",
       "package": "com.chmouel.noisetimer",
       "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.cliambrown.easynoise_10.apk",
+      "package": "com.cliambrown.easynoise",
+      "target_sdk": 31,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.codelv.inventory_13.apk",
+      "package": "com.codelv.inventory",
+      "target_sdk": 34,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
@@ -389,9 +718,41 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "com.darkrockstudios.apps.fasttrack_42.apk",
+      "package": "com.darkrockstudios.apps.fasttrack",
+      "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.deva.knot_1.apk",
+      "package": "com.deva.knot",
+      "target_sdk": 30,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "com.dosse.airpods_24.apk",
       "package": "com.dosse.airpods",
       "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.easwareapps.baria_1.apk",
+      "package": "com.easwareapps.baria",
+      "target_sdk": 25,
+      "uses_cleartext_raw": null,
+      "state": "all_allowed",
+      "reason": "targetSdk < 26: WebView ignores usesCleartextTraffic"
+    },
+    {
+      "apk": "com.edward.studytracker_7.apk",
+      "package": "com.edward.studytracker",
+      "target_sdk": 34,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
@@ -408,6 +769,14 @@
       "apk": "com.emacberry.uuid0xfd6fscan_9117.apk",
       "package": "com.emacberry.uuid0xfd6fscan",
       "target_sdk": 30,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.emmanuelmess.simpleaccounting_23.apk",
+      "package": "com.emmanuelmess.simpleaccounting",
+      "target_sdk": 28,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
@@ -445,6 +814,14 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "com.flxrs.dankchat_40052.apk",
+      "package": "com.flxrs.dankchat",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "com.flyboybyte.dragtree_184.apk",
       "package": "com.flyboybyte.dragtree",
       "target_sdk": 36,
@@ -453,17 +830,105 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "com.food.opencook_4.apk",
+      "package": "com.food.opencook",
+      "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.germainz.identiconizer_11.apk",
+      "package": "com.germainz.identiconizer",
+      "target_sdk": 27,
+      "uses_cleartext_raw": null,
+      "state": "all_allowed",
+      "reason": "targetSdk < 28 and attribute absent: cleartext default on"
+    },
+    {
       "apk": "com.gianlu.aria2app_231.apk",
       "package": "com.gianlu.aria2app",
       "target_sdk": 36,
       "uses_cleartext_raw": "true",
       "state": "all_allowed",
-      "reason": "usesCleartextTraffic is not a blocking token (lenient parse)"
+      "reason": "usesCleartextTraffic=true"
+    },
+    {
+      "apk": "com.github.cvzi.darkmodewallpaper_67.apk",
+      "package": "com.github.cvzi.darkmodewallpaper",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
       "apk": "com.github.librerandonaut.librerandonaut_2.apk",
       "package": "com.github.librerandonaut.librerandonaut",
       "target_sdk": 33,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.github.muellerma.tabletoptools_30.apk",
+      "package": "com.github.muellerma.tabletoptools",
+      "target_sdk": 34,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.github.normplum.silentshare_10003.apk",
+      "package": "com.github.normplum.silentshare",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.github.shadowsocks.plugin.v2ray_1030400.apk",
+      "package": "com.github.shadowsocks.plugin.v2ray",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.gnethomelinux.midistrum_1021211.apk",
+      "package": "com.gnethomelinux.midistrum",
+      "target_sdk": 33,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.gpa.calculator.gpa_calculator_13.apk",
+      "package": "com.gpa.calculator.gpa_calculator",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.gpgapp_200.apk",
+      "package": "com.gpgapp",
+      "target_sdk": 34,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.gyorog.polycal_7.apk",
+      "package": "com.gyorog.polycal",
+      "target_sdk": 31,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.halftab.breakthrough_2.apk",
+      "package": "com.halftab.breakthrough",
+      "target_sdk": 36,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
@@ -477,12 +942,44 @@
       "reason": "usesCleartextTraffic=false/0"
     },
     {
+      "apk": "com.inspiredandroid.linuxcommandbibliotheca_176.apk",
+      "package": "com.inspiredandroid.linuxcommandbibliotheca",
+      "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.itsfrz.tictactoe_5.apk",
+      "package": "com.itsfrz.tictactoe",
+      "target_sdk": 34,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.ivarna.finalbenchmark2_11.apk",
+      "package": "com.ivarna.finalbenchmark2",
+      "target_sdk": 36,
+      "uses_cleartext_raw": "true",
+      "state": "all_allowed",
+      "reason": "usesCleartextTraffic=true"
+    },
+    {
       "apk": "com.jmstudios.chibe_5.apk",
       "package": "com.jmstudios.chibe",
       "target_sdk": 24,
       "uses_cleartext_raw": null,
       "state": "all_allowed",
       "reason": "targetSdk < 26: WebView ignores usesCleartextTraffic"
+    },
+    {
+      "apk": "com.johanpy.drivesoberly_38.apk",
+      "package": "com.johanpy.drivesoberly",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
       "apk": "com.k2040.escaagnellis_41.apk",
@@ -493,9 +990,57 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "com.kingalex.kingpong_8.apk",
+      "package": "com.kingalex.kingpong",
+      "target_sdk": 36,
+      "uses_cleartext_raw": "false",
+      "state": "all_blocked",
+      "reason": "usesCleartextTraffic=false/0"
+    },
+    {
+      "apk": "com.kingzcheung.xime_20261029.apk",
+      "package": "com.kingzcheung.xime",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.laert.qrscanner_13.apk",
+      "package": "com.laert.qrscanner",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "com.lesspass.android_900800704.apk",
       "package": "com.lesspass.android",
       "target_sdk": 34,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.librecrate.app_11.apk",
+      "package": "com.librecrate.app",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.libreweatherrn_103.apk",
+      "package": "com.libreweatherrn",
+      "target_sdk": 30,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.lithium.leona.openstud_190.apk",
+      "package": "com.lithium.leona.openstud",
+      "target_sdk": 30,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
@@ -525,9 +1070,49 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "com.micoyc.speakthat_63.apk",
+      "package": "com.micoyc.speakthat",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.mileskrell.texttorch_5.apk",
+      "package": "com.mileskrell.texttorch",
+      "target_sdk": 32,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.milki.launcher_10304.apk",
+      "package": "com.milki.launcher",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.mohamedaminelouati.feedora_100.apk",
+      "package": "com.mohamedaminelouati.feedora",
+      "target_sdk": 34,
+      "uses_cleartext_raw": "true",
+      "state": "all_allowed",
+      "reason": "usesCleartextTraffic=true"
+    },
+    {
       "apk": "com.mostafa.brickblast_10.apk",
       "package": "com.mostafa.brickblast",
       "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.mrsep.ttlchanger_6.apk",
+      "package": "com.mrsep.ttlchanger",
+      "target_sdk": 35,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
@@ -538,7 +1123,15 @@
       "target_sdk": 30,
       "uses_cleartext_raw": "true",
       "state": "all_allowed",
-      "reason": "usesCleartextTraffic is not a blocking token (lenient parse)"
+      "reason": "usesCleartextTraffic=true"
+    },
+    {
+      "apk": "com.nima.taskmanager_3.apk",
+      "package": "com.nima.taskmanager",
+      "target_sdk": 32,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
       "apk": "com.nima.wikianime_2.apk",
@@ -557,9 +1150,49 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "com.noahjutz.gymroutines_49.apk",
+      "package": "com.noahjutz.gymroutines",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.nononsenseapps.notepad_72700.apk",
+      "package": "com.nononsenseapps.notepad",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "com.omaawr.tuisku_29.apk",
       "package": "com.omaawr.tuisku",
       "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.ominous.quickweather_112.apk",
+      "package": "com.ominous.quickweather",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.openrecorder.app_10003.apk",
+      "package": "com.openrecorder.app",
+      "target_sdk": 36,
+      "uses_cleartext_raw": "false",
+      "state": "all_blocked",
+      "reason": "usesCleartextTraffic=false/0"
+    },
+    {
+      "apk": "com.paultirk.yatoo_23.apk",
+      "package": "com.paultirk.yatoo",
+      "target_sdk": 34,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
@@ -573,8 +1206,72 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "com.pindroid_69.apk",
+      "package": "com.pindroid",
+      "target_sdk": 25,
+      "uses_cleartext_raw": null,
+      "state": "all_allowed",
+      "reason": "targetSdk < 26: WebView ignores usesCleartextTraffic"
+    },
+    {
+      "apk": "com.piotv.keytab_40.apk",
+      "package": "com.piotv.keytab",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.planes.android_41.apk",
+      "package": "com.planes.android",
+      "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.pluscubed.am2geo.foss_5.apk",
+      "package": "com.pluscubed.am2geo.foss",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.punksta.apps.volumecontrol_32.apk",
+      "package": "com.punksta.apps.volumecontrol",
+      "target_sdk": 30,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.redcoracle.episodes_25.apk",
+      "package": "com.redcoracle.episodes",
+      "target_sdk": 33,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "com.rk.xededitor_107.apk",
       "package": "com.rk.xededitor",
+      "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.rogeriodocarmo.miroji_10400.apk",
+      "package": "com.rogeriodocarmo.miroji",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.roozbehzarei.filester_25.apk",
+      "package": "com.roozbehzarei.filester",
       "target_sdk": 37,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
@@ -589,9 +1286,25 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "com.rtneg.kyuubimask_24.apk",
+      "package": "com.rtneg.kyuubimask",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "com.sanzoghenzo.markdownr_13.apk",
       "package": "com.sanzoghenzo.markdownr",
       "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.seafile.seadroid2_460.apk",
+      "package": "com.seafile.seadroid2",
+      "target_sdk": 36,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
@@ -610,12 +1323,36 @@
       "target_sdk": 35,
       "uses_cleartext_raw": "true",
       "state": "all_allowed",
-      "reason": "usesCleartextTraffic is not a blocking token (lenient parse)"
+      "reason": "usesCleartextTraffic=true"
+    },
+    {
+      "apk": "com.sidhant.kakuro_13.apk",
+      "package": "com.sidhant.kakuro",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
       "apk": "com.sidhant.nonogram_103.apk",
       "package": "com.sidhant.nonogram",
       "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.signalsense.app_1.apk",
+      "package": "com.signalsense.app",
+      "target_sdk": 34,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.simondalvai.pocketbroomball_100.apk",
+      "package": "com.simondalvai.pocketbroomball",
+      "target_sdk": 34,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
@@ -629,9 +1366,33 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "com.sjapps.jsonlist_1000.apk",
+      "package": "com.sjapps.jsonlist",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "com.streetwriters.notesnook_15594.apk",
       "package": "com.streetwriters.notesnook",
       "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.superdavelab.ebb_8003.apk",
+      "package": "com.superdavelab.ebb",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.tacticmaster_44.apk",
+      "package": "com.tacticmaster",
+      "target_sdk": 37,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
@@ -645,8 +1406,40 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "com.thesis.yokatta_4.apk",
+      "package": "com.thesis.yokatta",
+      "target_sdk": 29,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.towerillusion.abdal_1.apk",
+      "package": "com.towerillusion.abdal",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.treig.peace_break_13.apk",
+      "package": "com.treig.peace_break",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "com.trudido.app_2026.apk",
       "package": "com.trudido.app",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.tu.expense.manager_523.apk",
+      "package": "com.tu.expense.manager",
       "target_sdk": 36,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
@@ -669,8 +1462,40 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "com.ventoid.app_17.apk",
+      "package": "com.ventoid.app",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.viper.simplert_2.apk",
+      "package": "com.viper.simplert",
+      "target_sdk": 24,
+      "uses_cleartext_raw": null,
+      "state": "all_allowed",
+      "reason": "targetSdk < 26: WebView ignores usesCleartextTraffic"
+    },
+    {
+      "apk": "com.vishnu.remindme_11.apk",
+      "package": "com.vishnu.remindme",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "com.wbpxre150.unjumbleapp_2.apk",
       "package": "com.wbpxre150.unjumbleapp",
+      "target_sdk": 34,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.xenris.liquidwarsos_12.apk",
+      "package": "com.xenris.liquidwarsos",
       "target_sdk": 34,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
@@ -688,6 +1513,38 @@
       "apk": "com.zaelio.app_11.apk",
       "package": "com.zaelio.app",
       "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "com.zazen_10601.apk",
+      "package": "com.zazen",
+      "target_sdk": 34,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "cz.slaby.dpc_13.apk",
+      "package": "cz.slaby.dpc",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "de.bixilon.unithen_8.apk",
+      "package": "de.bixilon.unithen",
+      "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "de.c3nav.droid_18040700.apk",
+      "package": "de.c3nav.droid",
+      "target_sdk": 35,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
@@ -717,12 +1574,76 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "de.idiomreplacex.browser_app_1.apk",
+      "package": "de.idiomreplacex.browser_app",
+      "target_sdk": 31,
+      "uses_cleartext_raw": "true",
+      "state": "all_allowed",
+      "reason": "usesCleartextTraffic=true"
+    },
+    {
+      "apk": "de.jepfa.hyle_x_1010003.apk",
+      "package": "de.jepfa.hyle_x",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "de.ktran.anno1404warenrechner_1.apk",
+      "package": "de.ktran.anno1404warenrechner",
+      "target_sdk": 25,
+      "uses_cleartext_raw": null,
+      "state": "all_allowed",
+      "reason": "targetSdk < 26: WebView ignores usesCleartextTraffic"
+    },
+    {
+      "apk": "de.live.gdev.timetracker_26.apk",
+      "package": "de.live.gdev.timetracker",
+      "target_sdk": 27,
+      "uses_cleartext_raw": null,
+      "state": "all_allowed",
+      "reason": "targetSdk < 28 and attribute absent: cleartext default on"
+    },
+    {
+      "apk": "de.markusfisch.android.libra_25.apk",
+      "package": "de.markusfisch.android.libra",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "de.monocles.social_4.apk",
+      "package": "de.monocles.social",
+      "target_sdk": 32,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "de.mymiggi.tankblick_4.apk",
+      "package": "de.mymiggi.tankblick",
+      "target_sdk": 36,
+      "uses_cleartext_raw": "false",
+      "state": "all_blocked",
+      "reason": "usesCleartextTraffic=false/0"
+    },
+    {
+      "apk": "de.quantumphysique.trale_503.apk",
+      "package": "de.quantumphysique.trale",
+      "target_sdk": 36,
+      "uses_cleartext_raw": "false",
+      "state": "all_blocked",
+      "reason": "usesCleartextTraffic=false/0"
+    },
+    {
       "apk": "de.radiozeit.freiesradio.fdroid_233.apk",
       "package": "de.radiozeit.freiesradio.fdroid",
       "target_sdk": 36,
       "uses_cleartext_raw": "true",
       "state": "all_allowed",
-      "reason": "usesCleartextTraffic is not a blocking token (lenient parse)"
+      "reason": "usesCleartextTraffic=true"
     },
     {
       "apk": "de.schildbach.wallet_test_110400_58dcd8a.apk",
@@ -733,6 +1654,14 @@
       "reason": "NSC present but cleartextTrafficPermitted not resolvable"
     },
     {
+      "apk": "de.thomaskuenneth.benice_193.apk",
+      "package": "de.thomaskuenneth.benice",
+      "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "de.yazo_games.mensaguthaben_18.apk",
       "package": "de.yazo_games.mensaguthaben",
       "target_sdk": 34,
@@ -741,9 +1670,41 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "dev.bartuzen.qbitcontroller_29.apk",
+      "package": "dev.bartuzen.qbitcontroller",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "dev.djara.wafrn_rn_10170032.apk",
+      "package": "dev.djara.wafrn_rn",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "dev.fiedri.vibe_12.apk",
+      "package": "dev.fiedri.vibe",
+      "target_sdk": 36,
+      "uses_cleartext_raw": "false",
+      "state": "all_blocked",
+      "reason": "usesCleartextTraffic=false/0"
+    },
+    {
       "apk": "dev.hloth.zaragoza_tarjeta_bus_5.apk",
       "package": "dev.hloth.zaragoza_tarjeta_bus",
       "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "dev.leonlatsch.photok_83.apk",
+      "package": "dev.leonlatsch.photok",
+      "target_sdk": 37,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
@@ -757,9 +1718,105 @@
       "reason": "usesCleartextTraffic=false/0"
     },
     {
+      "apk": "dev.otaj.zelp_93.apk",
+      "package": "dev.otaj.zelp",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "dev.serge.textlog_4002.apk",
+      "package": "dev.serge.textlog",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "dk.meznik.jan.encrypttext_5.apk",
+      "package": "dk.meznik.jan.encrypttext",
+      "target_sdk": 29,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "eth.matteljay.mastermindy_20190923.apk",
+      "package": "eth.matteljay.mastermindy",
+      "target_sdk": 28,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "eu.darken.capod_50600000.apk",
+      "package": "eu.darken.capod",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "eu.faircode.email_2341.apk",
+      "package": "eu.faircode.email",
+      "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "eu.halaser.beamctrl_103.apk",
+      "package": "eu.halaser.beamctrl",
+      "target_sdk": 26,
+      "uses_cleartext_raw": null,
+      "state": "all_allowed",
+      "reason": "targetSdk < 28 and attribute absent: cleartext default on"
+    },
+    {
+      "apk": "eu.hxreborn.cleanshare_340.apk",
+      "package": "eu.hxreborn.cleanshare",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "eu.jonahbauer.qed.fdroid_10.apk",
       "package": "eu.jonahbauer.qed.fdroid",
       "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "eu.sportwetter.app_9.apk",
+      "package": "eu.sportwetter.app",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "eu.veldsoft.dice.overflow_2.apk",
+      "package": "eu.veldsoft.dice.overflow",
+      "target_sdk": 23,
+      "uses_cleartext_raw": null,
+      "state": "all_allowed",
+      "reason": "targetSdk < 26: WebView ignores usesCleartextTraffic"
+    },
+    {
+      "apk": "eu.veldsoft.vitoshadm_7.apk",
+      "package": "eu.veldsoft.vitoshadm",
+      "target_sdk": 34,
+      "uses_cleartext_raw": "true",
+      "state": "all_allowed",
+      "reason": "usesCleartextTraffic=true"
+    },
+    {
+      "apk": "felixwiemuth.simplereminder_915700.apk",
+      "package": "felixwiemuth.simplereminder",
+      "target_sdk": 34,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
@@ -781,9 +1838,105 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "fr.unix_experience.owncloud_sms_69.apk",
+      "package": "fr.unix_experience.owncloud_sms",
+      "target_sdk": 28,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "humer.uvc_camera_124.apk",
+      "package": "humer.uvc_camera",
+      "target_sdk": 33,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "info.metadude.android.gpn.schedule_119.apk",
+      "package": "info.metadude.android.gpn.schedule",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "info.metadude.android.protocolberg.schedule_109.apk",
       "package": "info.metadude.android.protocolberg.schedule",
       "target_sdk": 34,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "io.github.an_dr_eas_k.ncphotowidget_4.apk",
+      "package": "io.github.an_dr_eas_k.ncphotowidget",
+      "target_sdk": 34,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "io.github.buerlino.gridload_18.apk",
+      "package": "io.github.buerlino.gridload",
+      "target_sdk": 37,
+      "uses_cleartext_raw": "true",
+      "state": "all_allowed",
+      "reason": "usesCleartextTraffic=true"
+    },
+    {
+      "apk": "io.github.chayanforyou.quickball_25.apk",
+      "package": "io.github.chayanforyou.quickball",
+      "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "io.github.domi04151309.home_1131.apk",
+      "package": "io.github.domi04151309.home",
+      "target_sdk": 36,
+      "uses_cleartext_raw": "true",
+      "state": "all_allowed",
+      "reason": "usesCleartextTraffic=true"
+    },
+    {
+      "apk": "io.github.fvasco.pinpoi_96.apk",
+      "package": "io.github.fvasco.pinpoi",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "io.github.garemat.lunachron_23701.apk",
+      "package": "io.github.garemat.lunachron",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "io.github.gonbei774.calisthenicsmemory_35.apk",
+      "package": "io.github.gonbei774.calisthenicsmemory",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "io.github.leonidius20.recorder.lite_8.apk",
+      "package": "io.github.leonidius20.recorder.lite",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "io.github.melastore.shelf_31.apk",
+      "package": "io.github.melastore.shelf",
+      "target_sdk": 37,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
@@ -797,6 +1950,78 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "io.github.muntashirakon.AppManager_451.apk",
+      "package": "io.github.muntashirakon.AppManager",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "io.github.mwageringel.everest_15.apk",
+      "package": "io.github.mwageringel.everest",
+      "target_sdk": 33,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "io.github.rainerwingel.aurallisten_5043.apk",
+      "package": "io.github.rainerwingel.aurallisten",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "io.github.soichi11208.zinna_12.apk",
+      "package": "io.github.soichi11208.zinna",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "io.github.steve_linux.tsm_13.apk",
+      "package": "io.github.steve_linux.tsm",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "io.github.ukpratik.seniorpath_10009.apk",
+      "package": "io.github.ukpratik.seniorpath",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "io.github.ulysseszh.sunproxy_102.apk",
+      "package": "io.github.ulysseszh.sunproxy",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "io.github.wandomium.viewcarousel_41.apk",
+      "package": "io.github.wandomium.viewcarousel",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "io.github.z3r0c00l_2k.aquadroid_5.apk",
+      "package": "io.github.z3r0c00l_2k.aquadroid",
+      "target_sdk": 27,
+      "uses_cleartext_raw": null,
+      "state": "all_allowed",
+      "reason": "targetSdk < 28 and attribute absent: cleartext default on"
+    },
+    {
       "apk": "io.gitlab.derjosef.jigsaw_10302.apk",
       "package": "io.gitlab.derjosef.jigsaw",
       "target_sdk": 34,
@@ -807,6 +2032,14 @@
     {
       "apk": "io.gitlab.meckez.concertdiary_6.apk",
       "package": "io.gitlab.meckez.concertdiary",
+      "target_sdk": 34,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "io.nightdavisao.multilocale_2.apk",
+      "package": "io.nightdavisao.multilocale",
       "target_sdk": 34,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
@@ -829,6 +2062,30 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "it.pviotti.readeck_13.apk",
+      "package": "it.pviotti.readeck",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "jp.redmine.redmineclient_665.apk",
+      "package": "jp.redmine.redmineclient",
+      "target_sdk": 28,
+      "uses_cleartext_raw": "true",
+      "state": "all_allowed",
+      "reason": "usesCleartextTraffic=true"
+    },
+    {
+      "apk": "lu.knaff.alain.share_to_folder_112.apk",
+      "package": "lu.knaff.alain.share_to_folder",
+      "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "m.co.rh.id.a_flash_deck_65.apk",
       "package": "m.co.rh.id.a_flash_deck",
       "target_sdk": 37,
@@ -845,8 +2102,88 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "net.alexbarry.calc_android_20.apk",
+      "package": "net.alexbarry.calc_android",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "net.ebt.muzei.miyazaki_320.apk",
       "package": "net.ebt.muzei.miyazaki",
+      "target_sdk": 29,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "net.fabiszewski.ulogger_313.apk",
+      "package": "net.fabiszewski.ulogger",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "net.gmartin.pocket2fa_323.apk",
+      "package": "net.gmartin.pocket2fa",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "net.kourlas.voipms_sms_153.apk",
+      "package": "net.kourlas.voipms_sms",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "net.multun.gamecounter.fdroid_14.apk",
+      "package": "net.multun.gamecounter.fdroid",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "net.pmarks.chromadoze_30.apk",
+      "package": "net.pmarks.chromadoze",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "net.retiolus.exhale_15003.apk",
+      "package": "net.retiolus.exhale",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "net.retiolus.osm2gmaps_44.apk",
+      "package": "net.retiolus.osm2gmaps",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "net.seqular.network_109.apk",
+      "package": "net.seqular.network",
+      "target_sdk": 34,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "net.tjado.usbgadget_4.apk",
+      "package": "net.tjado.usbgadget",
       "target_sdk": 29,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
@@ -859,6 +2196,22 @@
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "net.youapps.transport_12.apk",
+      "package": "net.youapps.transport",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "nl.sonck.streamplayer_27.apk",
+      "package": "nl.sonck.streamplayer",
+      "target_sdk": 36,
+      "uses_cleartext_raw": "true",
+      "state": "all_allowed",
+      "reason": "usesCleartextTraffic=true"
     },
     {
       "apk": "now.abhi.graycie_4.apk",
@@ -885,9 +2238,73 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "one.zagura.IonLauncher_18.apk",
+      "package": "one.zagura.IonLauncher",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "org.androidlabs.filewall_1.apk",
+      "package": "org.androidlabs.filewall",
+      "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "org.baitmooth.snow_7.apk",
+      "package": "org.baitmooth.snow",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "org.bitbucket.watashi564.combapp_4.apk",
+      "package": "org.bitbucket.watashi564.combapp",
+      "target_sdk": 28,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "org.c_base.c_beam_39.apk",
+      "package": "org.c_base.c_beam",
+      "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "org.cry.otp_31.apk",
+      "package": "org.cry.otp",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "org.decsync.cc_35.apk",
       "package": "org.decsync.cc",
       "target_sdk": 31,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "org.disspair.disspair_4.apk",
+      "package": "org.disspair.disspair",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "org.easyear_19.apk",
+      "package": "org.easyear",
+      "target_sdk": 29,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
@@ -901,12 +2318,108 @@
       "reason": "targetSdk < 28 and attribute absent: cleartext default on"
     },
     {
+      "apk": "org.esiliati.repo.picostreaming.app_1.apk",
+      "package": "org.esiliati.repo.picostreaming.app",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "org.fossify.clock_10.apk",
+      "package": "org.fossify.clock",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "org.fossify.home_16.apk",
+      "package": "org.fossify.home",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "org.jpi59.teclado_154.apk",
+      "package": "org.jpi59.teclado",
+      "target_sdk": 36,
+      "uses_cleartext_raw": "false",
+      "state": "all_blocked",
+      "reason": "usesCleartextTraffic=false/0"
+    },
+    {
+      "apk": "org.kde.bettercounter_60300.apk",
+      "package": "org.kde.bettercounter",
+      "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "org.knightstalker.app_6.apk",
+      "package": "org.knightstalker.app",
+      "target_sdk": 34,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "org.moire.ultrasonic_131.apk",
+      "package": "org.moire.ultrasonic",
+      "target_sdk": 36,
+      "uses_cleartext_raw": "true",
+      "state": "all_allowed",
+      "reason": "usesCleartextTraffic=true"
+    },
+    {
+      "apk": "org.mosad.teapod_100992.apk",
+      "package": "org.mosad.teapod",
+      "target_sdk": 33,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "org.myfastingapp.app_2.apk",
+      "package": "org.myfastingapp.app",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "org.onionshare.android.fdroid_264.apk",
+      "package": "org.onionshare.android.fdroid",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "org.roto_6.apk",
       "package": "org.roto",
       "target_sdk": 35,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "org.savapage.android.print_1.apk",
+      "package": "org.savapage.android.print",
+      "target_sdk": 29,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "org.sharkdroid_3.apk",
+      "package": "org.sharkdroid",
+      "target_sdk": 35,
+      "uses_cleartext_raw": "false",
+      "state": "all_blocked",
+      "reason": "usesCleartextTraffic=false/0"
     },
     {
       "apk": "org.smssecure.smssecure_211.apk",
@@ -933,6 +2446,14 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "org.woheller69.eggtimer_32.apk",
+      "package": "org.woheller69.eggtimer",
+      "target_sdk": 35,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "org.xolatgames.burgers_7.apk",
       "package": "org.xolatgames.burgers",
       "target_sdk": 36,
@@ -941,9 +2462,57 @@
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     },
     {
+      "apk": "org.xphnx.ameixa_4111.apk",
+      "package": "org.xphnx.ameixa",
+      "target_sdk": 30,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "player.efis.pfd_110.apk",
+      "package": "player.efis.pfd",
+      "target_sdk": 29,
+      "uses_cleartext_raw": "true",
+      "state": "all_allowed",
+      "reason": "usesCleartextTraffic=true"
+    },
+    {
+      "apk": "rocks.tbog.tblauncher_43.apk",
+      "package": "rocks.tbog.tblauncher",
+      "target_sdk": 34,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "studio.germaz.lorien_6.apk",
+      "package": "studio.germaz.lorien",
+      "target_sdk": 34,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "su.mya.mocklock_23.apk",
+      "package": "su.mya.mocklock",
+      "target_sdk": 37,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
       "apk": "tech.brianrayburn.csv_editor_13.apk",
       "package": "tech.brianrayburn.csv_editor",
       "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
+    },
+    {
+      "apk": "tkj.android.homecontrol.mythmote_3014.apk",
+      "package": "tkj.android.homecontrol.mythmote",
+      "target_sdk": 28,
       "uses_cleartext_raw": null,
       "state": "all_blocked",
       "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
@@ -971,6 +2540,14 @@
       "uses_cleartext_raw": null,
       "state": "all_allowed",
       "reason": "targetSdk < 28 and attribute absent: cleartext default on"
+    },
+    {
+      "apk": "xyz.waozi.pass_21.apk",
+      "package": "xyz.waozi.pass",
+      "target_sdk": 36,
+      "uses_cleartext_raw": null,
+      "state": "all_blocked",
+      "reason": "targetSdk >= 28 and attribute absent: cleartext default off"
     }
   ]
 }

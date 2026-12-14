@@ -45,11 +45,27 @@ public class MainActivity extends Activity {
 
         web = new WebView(this);
         WebSettings s = web.getSettings();
+
+        // `variant` controls whether the probe perturbs settings that are not
+        // part of the variable under test.
+        //
+        //   clean     (default) -- only the MCP mode is set; every other setting
+        //                          keeps its platform default. Use this for any
+        //                          conclusion about mixed content.
+        //   universal           -- additionally enables file access and universal
+        //                          file access. Kept for the file:// takeover
+        //                          demo, but it is a confounding variable for
+        //                          mixed-content measurement.
+        String variant = getIntent().getStringExtra("variant");
+        if (variant == null) variant = "clean";
+        boolean universal = "universal".equals(variant);
+
         s.setJavaScriptEnabled(true);
-        s.setDomStorageEnabled(true);
-        s.setAllowFileAccess(true);
-        s.setAllowFileAccessFromFileURLs(true);
-        s.setAllowUniversalAccessFromFileURLs(true);
+        if (universal) {
+            s.setAllowFileAccess(true);
+            s.setAllowFileAccessFromFileURLs(true);
+            s.setAllowUniversalAccessFromFileURLs(true);
+        }
         if ("A".equals(mode)) {
             s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         } else if ("C".equals(mode)) {

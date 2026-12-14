@@ -1,0 +1,22 @@
+# Runtime and test dependencies for webview-http-repro.
+#
+# Versions below are the ones actually exercised on this machine. Pin them so a
+# reproduction run does not silently pick up a different androguard behaviour:
+# the bytecode analysis depends on androguard's instruction output format.
+
+# static analysis
+androguard==4.1.4
+loguru>=0.7,<1
+lxml>=5,<7
+cryptography>=42
+
+# test-bed server + dynamic drivers
+flask>=2.2,<4
+requests>=2.31
+
+# aggregation and figures
+matplotlib>=3.7
+numpy>=1.24
+
+# tests
+pytest>=7.4

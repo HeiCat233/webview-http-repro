@@ -69,7 +69,13 @@ def _nsc_files(zf: zipfile.ZipFile):
 
 
 def _parse_nsc(zf: zipfile.ZipFile, wanted: str | None):
-    """Return (base_permitted, domains, file_used, malformed_values)."""
+    """Return (base_permitted, domains, file_used, malformed_values).
+
+    `domain-config` blocks may nest inside each other; a nested block inherits
+    its parent's cleartextTrafficPermitted when it does not declare its own.
+    Only walking the direct children of the root (as this used to) silently
+    dropped every nested rule.
+    """
     candidates = []
     for name in _nsc_files(zf):
         if wanted and not name.endswith("/" + wanted + ".xml"):
@@ -88,64 +94,128 @@ def _parse_nsc(zf: zipfile.ZipFile, wanted: str | None):
         base = None
         domains = []
         malformed = []
-        for child in root:
-            tag = str(child.tag).split("}")[-1]
-            if tag not in ("base-config", "domain-config"):
-                continue
-            raw = _attr(child, "cleartextTrafficPermitted")
+
+        def tag_of(el) -> str:
+            return str(el.tag).split("}")[-1]
+
+        def read_flag(el):
+            raw = _attr(el, "cleartextTrafficPermitted")
             val = _bool(raw)
             if raw is not None and val is None:
                 malformed.append(str(raw))
+            return val
+
+        def walk(domain_config, inherited):
+            own = read_flag(domain_config)
+            effective = own if own is not None else inherited
+            for dom in domain_config:
+                if tag_of(dom) == "domain":
+                    domains.append((str(dom.text or "").strip(), effective))
+                elif tag_of(dom) == "domain-config":
+                    walk(dom, effective)
+
+        for child in root:
+            tag = tag_of(child)
             if tag == "base-config":
-                base = val
-            else:
-                for dom in child:
-                    if str(dom.tag).split("}")[-1] == "domain":
-                        domains.append((str(dom.text or "").strip(), val))
+                base = read_flag(child)
+            elif tag == "domain-config":
+                # A domain-config with no explicit flag inherits the base policy.
+                walk(child, base)
         return base, domains, name, malformed
     return None, [], None, []
 
 
-def _arg_reg(out: str, arg_index: int = 0):
-    """Return the register holding argument `arg_index` of an invoke."""
+# Registers may appear as `v0`, `p1`, or inside a `{v0, v1}` / `{v0 .. v3}` list.
+_REG_RE = re.compile(r"([vp]\d+)")
+_INVOKE_REGION_RE = re.compile(r"^([^{]*)\{([^}]*)\}\s*,?\s*", re.S)
+
+
+def _invoke_registers(out: str):
+    """Return the ordered register list of an invoke instruction, or None.
+
+    Handles all three shapes androguard emits:
+        "v1, v0, Landroid/..."            (invoke-virtual)
+        "{v0, v1}, Landroid/..."          (invoke-virtual/range, short form)
+        "{v0 .. v3}, Landroid/..."        (range form)
+    Returns None when the register part cannot be parsed at all, which is a
+    genuine parse failure rather than "no constant".
+    """
     head = out.split("Landroid", 1)[0]
-    if "..." in head:
-        m = re.search(r"(v\d+)\s*\.\.\.\s*(v\d+)", head)
-        if not m:
+    m = _INVOKE_REGION_RE.match(head)
+    if m:
+        head = m.group(2)
+    # A `v0 .. v3` range expands to every register in between.
+    rng = re.search(r"([vp]\d+)\s*\.\.\s*([vp]\d+)", head)
+    if rng:
+        a, b = rng.group(1), rng.group(2)
+        if a[0] != b[0]:
             return None
-        lo = int(m.group(1)[1:])
-        # first register is `this` for instance calls, arg0 follows it
-        return "v%d" % (lo + 1 + arg_index)
-    regs = [t.strip() for t in head.split(",") if t.strip().startswith("v")]
+        lo, hi = int(a[1:]), int(b[1:])
+        if hi < lo or hi - lo > 64:
+            return None
+        regs = ["%s%d" % (a[0], i) for i in range(lo, hi + 1)]
+        return regs or None
+    regs = _REG_RE.findall(head)
+    return regs or None
+
+
+def _arg_reg(out: str, arg_index: int = 0):
+    """Return the register holding argument `arg_index` of an invoke.
+
+    For instance calls the first register is `this`, so arg0 is at index 1.
+    """
+    regs = _invoke_registers(out)
     if not regs:
         return None
-    idx = 1 + arg_index  # skip `this`
+    idx = 1 + arg_index
     return regs[idx] if idx < len(regs) else None
 
 
-def _const_before(ins: list, idx: int, arg_index: int = 0):
-    """Look back for a constant loaded into the register used as arg0."""
+_CONST_OPS = {
+    "const-string", "const-string/jumbo", "const/4", "const/16", "const",
+    "const/high16", "const-wide/16", "const-wide/32",
+}
+_MOVE_OPS = {
+    "move-object", "move-object/from16", "move-object/16",
+    "move", "move/from16", "move/16", "move-result", "move-result-object",
+}
+
+
+def _const_before(ins: list, idx: int, arg_index: int = 0, lookback: int = 16):
+    """Trace a constant loaded into the register used as arg0 of `ins[idx]`.
+
+    Returns (kind, value, status) where status is one of
+      "ok"      - a constant was resolved
+      "absent"  - the register was found but no constant definition in range
+      "unparsed"- the register could not be identified at all (real defect)
+    """
     want = _arg_reg(ins[idx].get_output(), arg_index)
     if not want:
-        return None, None
+        return None, None, "unparsed"
+
     seen = {want}
-    for j in range(idx - 1, max(-1, idx - 12), -1):
+    for j in range(idx - 1, max(-1, idx - lookback), -1):
         name = ins[j].get_name()
         out = ins[j].get_output()
-        if name in ("move-object", "move-object/from16", "move", "move/from16"):
-            m = re.match(r"(v\d+),\s*(v\d+)$", out)
+
+        if name in _MOVE_OPS:
+            m = re.match(r"([vp]\d+)\s*,\s*([vp]\d+)\s*$", out)
             if m and m.group(1) in seen:
                 seen.add(m.group(2))
-                continue
-        if name not in ("const-string", "const-string/jumbo", "const/4", "const/16", "const"):
             continue
-        m = re.match(r"(v\d+),\s*\"(.*)\"$", out)
+
+        if name not in _CONST_OPS:
+            continue
+
+        m = re.match(r'([vp]\d+)\s*,\s*"(.*)"\s*$', out)
         if m and m.group(1) in seen:
-            return "str", m.group(2)
-        m = re.match(r"(v\d+),\s*(-?\d+)$", out)
+            return "str", m.group(2), "ok"
+        m = re.match(r"([vp]\d+)\s*,\s*(-?0x[0-9a-fA-F]+|-?\d+)\s*$", out)
         if m and m.group(1) in seen:
-            return "int", int(m.group(2))
-    return None, None
+            raw = m.group(2)
+            return "int", int(raw, 16) if "0x" in raw.lower() else int(raw), "ok"
+
+    return None, None, "absent"
 
 
 def _scan_dex(apk: APK):
@@ -160,6 +230,10 @@ def _scan_dex(apk: APK):
         "file_from_file": [],
         "js": [],
         "dex_errors": 0,
+        # Every WebView API call we saw, per API, with how its argument was
+        # resolved. Kept so a failed resolution is reported instead of silently
+        # dropped by the aggregator.
+        "call_sites": {},
     }
     for raw in apk.get_all_dex():
         try:
@@ -187,7 +261,12 @@ def _scan_dex(apk: APK):
                     if kind is None:
                         continue
                     found["has_webview"] = True
-                    ctype, cval = _const_before(ins, i)
+                    ctype, cval, status = _const_before(ins, i)
+                    sites = found["call_sites"].setdefault(
+                        kind, {"calls": 0, "resolved": 0, "absent": 0,
+                               "unparsed": 0})
+                    sites["calls"] += 1
+                    sites[status if status != "ok" else "resolved"] += 1
                     if kind == "mcp":
                         found["mcp"].append(MCP_NAMES.get(cval, "unknown")
                                             if ctype == "int" else "unknown")

@@ -1,0 +1,19 @@
+cid,mode,context,description,variant,top_scheme,sub_outcome,detail
+https_url_A,A,https_url,HTTPS URL 顶层加载,clean,https,not-requested,page_hits=1 probe_hits=0
+http_url_A,A,http_url,HTTP URL 顶层加载,clean,http,plaintext,page_hits=1 probe_hits=1
+noscheme_A,A,noscheme,无协议 URL 顶层加载,clean,http,plaintext,page_hits=1 probe_hits=1
+file_url_A,A,file_url,file:// 顶层加载,clean,none,no-subresource,page_hits=0 probe_hits=0
+data_https_base_A,A,data_https_base,loadDataWithBaseURL，base 为 https,clean,none,not-requested,page_hits=0 probe_hits=0
+data_other_base_A,A,data_other_base,loadDataWithBaseURL，base 为 file,clean,none,plaintext,page_hits=0 probe_hits=1
+https_url_N,N,https_url,HTTPS URL 顶层加载,clean,https,not-requested,page_hits=1 probe_hits=0
+http_url_N,N,http_url,HTTP URL 顶层加载,clean,http,plaintext,page_hits=1 probe_hits=1
+noscheme_N,N,noscheme,无协议 URL 顶层加载,clean,http,plaintext,page_hits=1 probe_hits=1
+file_url_N,N,file_url,file:// 顶层加载,clean,none,no-subresource,page_hits=0 probe_hits=0
+data_https_base_N,N,data_https_base,loadDataWithBaseURL，base 为 https,clean,none,not-requested,page_hits=0 probe_hits=0
+data_other_base_N,N,data_other_base,loadDataWithBaseURL，base 为 file,clean,none,plaintext,page_hits=0 probe_hits=1
+https_url_C,C,https_url,HTTPS URL 顶层加载,clean,https,not-requested,page_hits=1 probe_hits=0
+http_url_C,C,http_url,HTTP URL 顶层加载,clean,http,plaintext,page_hits=1 probe_hits=1
+noscheme_C,C,noscheme,无协议 URL 顶层加载,clean,http,plaintext,page_hits=1 probe_hits=1
+file_url_C,C,file_url,file:// 顶层加载,clean,none,no-subresource,page_hits=0 probe_hits=0
+data_https_base_C,C,data_https_base,loadDataWithBaseURL，base 为 https,clean,none,not-requested,page_hits=0 probe_hits=0
+data_other_base_C,C,data_other_base,loadDataWithBaseURL，base 为 file,clean,none,plaintext,page_hits=0 probe_hits=1

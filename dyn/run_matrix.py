@@ -42,6 +42,12 @@ BASES = {
     "base_empty": "",
 }
 
+# Contexts that load through loadData() instead of loadDataWithBaseURL().
+# The opaque-origin case deliberately has no base URL -- that absence is what
+# makes mixed content enforcement inapplicable -- so it must not be looked up
+# in BASES. Previously it was, which raised KeyError on every run.
+LOADDATA_CONTEXTS = {"opaque_data"}
+
 
 def adb(args: list[str], timeout: int = 30) -> str:
     exe = os.path.join(os.environ["ANDROID_HOME"], "platform-tools", "adb.exe")
@@ -88,6 +94,11 @@ def launch(case: dict, wait: float) -> None:
                "noscheme": f"{HOST}:8080" + path}[ctx]
         adb(["shell", "am", "start", "-W", "-n", PKG,
              "-e", "load", "url", "-e", "url", top] + kwargs)
+    elif ctx in LOADDATA_CONTEXTS:
+        # loadData(): no base URL at all, so the page gets an opaque origin.
+        sub = f"{HTTP}/probe/{probe}/{cid}"
+        adb(["shell", "am", "start", "-W", "-n", PKG,
+             "-e", "load", "data", "-e", "sub", sub] + kwargs)
     else:
         base = BASES[ctx]
         sub = f"{HTTP}/probe/{probe}/{cid}"
@@ -124,13 +135,27 @@ def classify(case, hits, events) -> tuple[str, str]:
         return "plaintext", "http request observed"
     if "https" in schemes:
         return "https", "https request observed"
-    if case["context"] in ("file_base", "opaque_data", "blank_base") and case["probe"] == "top":
-        return "inline", "no network resource"
+
+    # No server hit. Distinguish "the request never happened because the content
+    # is local/inline" from "the request was actively blocked".
+    #
+    # Reaching onPageFinished with no request is the *expected* outcome for
+    # loadData(), file://, and about:blank -- those pages render entirely from
+    # local content, so there is nothing to request. Previously this was
+    # classified as "blocked", which inflated the blocked rate with every
+    # local-context case.
+    local_context = case["context"] in ("file_base", "opaque_data", "blank_base",
+                                        "base_null", "base_empty")
     errs = [e for e in events if e.get("detail") == "error"]
+    finished = any(e.get("ev") == "finished" for e in events)
+
     if errs:
         return "blocked", f"error events: {len(errs)}"
-    if any(e.get("ev") == "finished" for e in events):
-        return "blocked", "page finished without request"
+    if local_context:
+        return "inline", "local content, no network resource expected"
+    if finished:
+        # Remote context finished without any request reaching the server.
+        return "unobserved", "page finished but no request recorded"
     return "unobserved", "no server hit and no logcat event"
 
 

@@ -86,8 +86,62 @@ def attr_permits(value) -> bool | None:
     return str(value).strip() not in BLOCKING_TOKENS
 
 
+def _cap(webview: list, field: str) -> dict:
+    """Report both "called the API" and "argument resolved to literal true".
+
+    Collapsing these into one ratio is what previously turned 22 apps calling
+    setJavaScriptEnabled into a reported 9: the unresolved arguments were simply
+    filtered out by `any(v is True ...)`. Keeping them separate makes the gap
+    visible instead of letting it look like "the capability is absent".
+
+    Two field shapes exist in per_app.jsonl:
+      * counters  (e.g. "bridge") - an int call count, presence means "called"
+      * flag lists (e.g. "js", "universal") - one entry per call site, each
+        True / False / None
+    """
+    n = len(webview)
+
+    def as_values(r):
+        v = r.get(field)
+        if v is None:
+            return []
+        if isinstance(v, int) and not isinstance(v, bool):
+            # A counter: one resolved "true" per call is the honest reading of
+            # "the app does enable this", so treat presence as called.
+            return [True] * v
+        if isinstance(v, bool):
+            return [v]
+        return list(v)
+
+    called = [r for r in webview if as_values(r)]
+    set_true = [r for r in webview if any(x is True for x in as_values(r))]
+    unresolved = sum(1 for r in webview for x in as_values(r) if x is None)
+    out = pct(len(set_true), n)
+    out["called_n"] = len(called)
+    out["called_pct"] = round(len(called) / n * 100, 2) if n else 0.0
+    out["unresolved_arguments"] = unresolved
+    out["note"] = ("set_true counts apps whose argument resolved to a literal true; "
+                   "called_n counts apps that invoke the API regardless of argument "
+                   "resolution. The difference is unresolved_arguments.")
+    return out
+
+
+def _resolution_stats(good: list) -> dict:
+    """Aggregate per-API argument resolution counts across the corpus."""
+    totals: dict[str, dict[str, int]] = {}
+    for r in good:
+        for api, s in (r.get("call_sites") or {}).items():
+            t = totals.setdefault(api, {"calls": 0, "resolved": 0,
+                                        "absent": 0, "unparsed": 0})
+            for k in t:
+                t[k] += s.get(k, 0)
+    for api, t in totals.items():
+        t["unparsed_pct"] = round(t["unparsed"] / t["calls"] * 100, 2) if t["calls"] else 0.0
+        t["absent_pct"] = round(t["absent"] / t["calls"] * 100, 2) if t["calls"] else 0.0
+    return totals
+
+
 def classify_policy(rec: dict) -> dict:
-    """Return the paper's four-state classification plus the reasons behind it."""
     target = rec.get("target_sdk")
     raw = rec.get("uses_cleartext_raw")
     malformed = rec.get("malformed_cleartext", False)
@@ -129,7 +183,17 @@ def classify_policy(rec: dict) -> dict:
     permits = attr_permits(raw)
     if permits is True:
         out["state"] = "all_allowed"
-        out["reason"] = "usesCleartextTraffic is not a blocking token (lenient parse)"
+        # Distinguish a plain "true" from a value the platform only accepts
+        # because of its lenient parser (e.g. "trust", "${placeholder}").
+        # Lumping them together made 18 ordinary `true` declarations look like
+        # configuration errors.
+        text = str(raw).strip()
+        if text in ("true", "TRUE"):
+            out["reason"] = "usesCleartextTraffic=true"
+        else:
+            out["reason"] = ("usesCleartextTraffic has a non-boolean value "
+                             f"{text!r}; platform treats anything but literal "
+                             "false as permitted")
         return out
     if permits is False:
         out["state"] = "all_blocked"
@@ -240,14 +304,15 @@ def main() -> None:
         },
         "capabilities_among_all_webview": {
             "denominator": nw,
-            "javascript_interface": pct(
-                sum(1 for r in webview if r.get("bridge")), nw),
-            "universal_file_access": pct(
-                sum(1 for r in webview
-                    if any(v is True for v in r.get("universal", []))), nw),
-            "js_enabled": pct(
-                sum(1 for r in webview if any(v is True for v in r.get("js", []))), nw),
+            # "called" counts apps that invoke the API at all; "set_true" counts
+            # apps whose argument resolved to a literal true. The two differ when
+            # the argument is a variable, so both are reported and the gap is
+            # never silently collapsed into one number.
+            "javascript_interface": _cap(webview, "bridge"),
+            "universal_file_access": _cap(webview, "universal"),
+            "js_enabled": _cap(webview, "js"),
         },
+        "argument_resolution": _resolution_stats(good),
         "per_app_policy": [
             {"apk": r["apk"], "package": r.get("package"),
              "target_sdk": r.get("target_sdk"),
