@@ -9,11 +9,11 @@ apps the run does not finish in a usable time window.
 
 This script keeps the same selection semantics (deterministic seed, same size
 window, same `meta.csv` columns) but:
-  * uses a bounded thread pool (default 8 workers),
-  * retries each APK up to 3 times with backoff,
-  * verifies the SHA-256 from the index before moving the file into place,
-  * skips files already present with the right size,
-  * is resumable (re-running only fetches what is missing).
+  * 使用有界线程池（默认 8 个 worker），
+  * 每个 APK 最多重试 3 次，带退避，
+  * 落盘前先按索引里的 SHA-256 校验，
+  * 已存在且大小对得上的直接跳过，
+  * 可以断点续传（重跑只补缺失的）。
 
 Usage
 -----
@@ -158,8 +158,8 @@ def main() -> int:
     random.Random(args.seed).shuffle(pool)
     print(f"[*] candidates={len(pool)} target={args.limit} workers={args.workers}", flush=True)
 
-    # Preserve corpus/meta.csv entries for APKs that are already on disk so a
-    # resumed run does not lose provenance for earlier downloads.
+    # 保留磁盘上已有 APK 的 corpus/meta.csv 记录， a
+    # 这样续跑不会丢掉之前下载的来源信息。
     known = {}
     if os.path.exists(args.meta):
         with open(args.meta, encoding="utf-8") as fh:
@@ -180,7 +180,7 @@ def main() -> int:
                 ok += 1
     print(f"[*] fetched {ok}/{len(todo)} in {time.time()-started:.1f}s", flush=True)
 
-    # Rewrite meta.csv from what is actually on disk, keeping index provenance.
+    # 按磁盘上实际存在的文件重写 meta.csv，保留索引里的来源信息。
     by_apk = {c["apk"]: c for c in candidates(index)}
     rows = []
     for name in sorted(os.listdir(args.out)):

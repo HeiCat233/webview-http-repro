@@ -114,7 +114,7 @@ def _figures(root: str, summary: dict, good: list, webview: list) -> None:
     plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
     plt.rcParams["axes.unicode_minus"] = False
 
-    # fig1: policy distribution
+    # 图 1：明文策略分布
     labels = ["All allowed", "Any allowed", "Blocked"]
     all_allowed = summary["policy"]["all_allowed"]["n"]
     any_allowed = summary["policy"]["any_allowed"]["n"]
@@ -129,7 +129,7 @@ def _figures(root: str, summary: dict, good: list, webview: list) -> None:
     plt.savefig(os.path.join(figdir, "fig1_policy.png"), dpi=160)
     plt.close()
 
-    # fig2: MCP distribution among WebView apps
+    # 图 2：WebView 应用里的 MCP 分布
     m = summary["mcp"]
     vals = [m["A"]["n"], m["N"]["n"], m["C"]["n"]]
     plt.figure(figsize=(6, 3.6))
@@ -143,7 +143,7 @@ def _figures(root: str, summary: dict, good: list, webview: list) -> None:
     plt.savefig(os.path.join(figdir, "fig2_mcp.png"), dpi=160)
     plt.close()
 
-    # fig3: base URL scheme distribution
+    # 图 3：base URL 的 scheme 分布
     counts: dict[str, int] = {}
     for r in webview:
         for b in r.get("base_urls", []):

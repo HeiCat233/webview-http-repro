@@ -10,7 +10,7 @@ import org.json.JSONObject;
 import java.io.File;
 import java.io.FileInputStream;
 
-/** Deliberately over-privileged JS bridge used by the PoC. */
+/** 故意给过高权限的 JS 桥，供 PoC 演示用。 */
 public class Bridge {
     private final Context ctx;
 
