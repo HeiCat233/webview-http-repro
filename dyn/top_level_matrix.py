@@ -1,27 +1,24 @@
-"""Top-level navigation and load-path matrix (paper Section 3, Table 1).
+"""顶层加载路径矩阵（论文 §3 表 1）。
 
-Scope
------
-The paper's Table 1 crosses six load paths with three MCP modes. This script
-covers all six load paths for every mode, so the output is a full 6 x 3 grid
-rather than a single-mode spot check.
+范围
+----
+论文表 1 把 6 条加载路径和 3 种 MCP 模式交叉。本脚本对每条路径都跑
+三种模式，所以输出是完整的 6 × 3 矩阵，而不是单模式的抽样。
 
-    load paths:  https_url, http_url, noscheme, file_url, data_https_base,
-                 data_other_base
-    MCP modes:   A (ALWAYS_ALLOW), N (NEVER_ALLOW), C (COMPATIBILITY_MODE)
+    加载路径：https_url, http_url, noscheme, file_url, data_https_base,
+              data_other_base
+    MCP 模式：A（ALWAYS_ALLOW）、N（NEVER_ALLOW）、C（COMPATIBILITY_MODE）
 
-Ground truth
-------------
-The server hit log decides what actually went over the wire. The probe app's own
-logcat output is only used to tell "rendered but never requested" apart from
-"nothing happened"; it is never used to claim a scheme.
+判定依据
+--------
+以服务器命中日志为准——它记录了实际走的是什么协议。探针 App 自己的
+logcat 只用来区分"渲染了但没发请求"和"什么都没发生"，不用它来判定协议。
 
-The probe runs in `clean` variant by default: only the MCP mode is set and every
-other WebSetting keeps its platform default. That removes the universal-file-
-access confounder which previously contaminated mixed-content observations.
+探针默认使用 `clean` 变体：只设 MCP 模式，其余 WebSetting 保持平台默认。
+这样排除了 universal file access 这个此前污染混合内容观测的混淆变量。
 
-Usage
------
+用法
+----
   python dyn/top_level_matrix.py
   python dyn/top_level_matrix.py --wait 7 --variant clean
   python dyn/top_level_matrix.py --out results/top_level_full.csv

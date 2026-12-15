@@ -1,6 +1,14 @@
 <#
-Build an APK with only build-tools (aapt2 + javac + d8 + zipalign + apksigner).
-No Gradle, no Android Studio, no network.
+用 build-tools 直接打包一个 APK（aapt2 + javac + d8 + zipalign + apksigner）。
+不需要 Gradle、不需要 Android Studio、不联网。
+
+流程分六步：
+  1. aapt2 link   把资源编成基础 APK
+  2. javac        编译 Java 源码
+  3. d8           dex 转换
+  4. add_to_apk   把 dex 和 assets 注入基础 APK
+  5. zipalign     对齐
+  6. apksigner    签名
 
   pwsh scripts\build_apk.ps1 -Project testbed\app
   pwsh scripts\build_apk.ps1 -Project victim
@@ -34,7 +42,7 @@ Write-Host "[1/6] aapt2 link"
 $resDir = Join-Path $proj "res"
 $extra = @()
 if (Test-Path $resDir) {
-    # aapt2 compile chokes on non-ASCII directories on Windows; stage a copy.
+    # aapt2 compile 在 Windows 上遇到非 ASCII 目录名会报错，先拷贝到临时目录。
     $stage = Join-Path $env:TEMP ("wvres_" + $name)
     if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
     Copy-Item -Recurse -Force $resDir $stage

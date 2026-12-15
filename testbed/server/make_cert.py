@@ -1,7 +1,7 @@
-"""Generate a local CA + server certificate for the test bed.
+"""为测试台生成本地 CA 和服务器证书。
 
-Produces certs/ca.crt (install this as a system CA on the emulator),
-certs/server.crt and certs/server.key.
+产出 certs/ca.crt（要装进模拟器的系统证书库）、certs/server.crt
+和 certs/server.key。
 """
 
 from __future__ import annotations
@@ -85,9 +85,9 @@ def main() -> None:
                                 serialization.NoEncryption()))
     write(os.path.join(OUT, "server.crt"), srv_cert.public_bytes(serialization.Encoding.PEM))
 
-    # Android system CA store uses <subject_hash>.0 as the file name.
+    # 安卓系统证书库的文件名是 <subject_hash>.0
     h = ca_cert.subject.public_bytes().hex()
-    # subject hash must come from openssl; emit a hint instead of guessing.
+    # subject hash 必须由 openssl 算出来；这里给提示，不瞎猜。
     print("CA subject:", ca_cert.subject.rfc4514_string())
     print("Next: openssl x509 -inform PEM -subject_hash_old -in certs/ca.crt")
 

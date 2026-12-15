@@ -1,11 +1,10 @@
-"""Mixed-content test bed.
+"""混合内容测试台服务器。
 
-Serves the same page matrix over plain HTTP (8080) and HTTPS (8443) so the
-Android WebView probe app can be driven case by case.
+同一套页面同时用明文 HTTP（8080）和 HTTPS（8443）提供，方便 Android WebView
+探针应用逐个用例驱动。
 
-Every request is appended to results/server_hits.jsonl with the scheme that was
-actually used.  That log is the ground truth for "plaintext resource fetched"
-versus "blocked / never requested".
+每个请求都会把实际用到的协议追加到 results/server_hits.jsonl。
+这份日志就是判定"明文资源被请求了"还是"被拦 / 根本没请求"的真相来源。
 """
 
 from __future__ import annotations
@@ -69,11 +68,11 @@ def _resource_url(kind: str, scheme: str, cid: str) -> str:
 
 
 # --------------------------------------------------------------------------
-# probe payloads
+# 探针资源（图片/音频/视频/CSS/脚本/iframe）
 # --------------------------------------------------------------------------
 
 def _png() -> bytes:
-    # 1x1 transparent PNG
+    # 1x1 透明 PNG
     raw = b"\x00\x00\x00\x00"
     def chunk(tag: bytes, data: bytes) -> bytes:
         return (struct.pack(">I", len(data)) + tag + data
@@ -85,7 +84,7 @@ def _png() -> bytes:
 
 
 def _wav() -> bytes:
-    # 0.1 s of silence, 8 kHz mono 8-bit
+    # 0.1 秒静音，8kHz 单声道 8 位
     frames = 800
     data = b"\x80" * frames
     header = (b"RIFF" + struct.pack("<I", 36 + len(data)) + b"WAVEfmt "

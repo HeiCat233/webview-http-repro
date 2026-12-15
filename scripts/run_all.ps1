@@ -1,5 +1,5 @@
 <#
-End-to-end run: env -> build -> server -> matrix -> corpus -> scan -> aggregate.
+一键串跑：环境 -> 构建 -> 起服务器 -> 跑矩阵 -> 语料 -> 扫描 -> 聚合 -> 测试。
 
 Every step calls the implementation that the review accepted. The earlier
 versions of this script invoked `fetch_apks.py` (requests backend, TLS aborted
@@ -22,7 +22,7 @@ param(
 $ErrorActionPreference = "Stop"
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
 
-# Resolve the interpreter instead of hard-coding one machine's path.
+# 从 PATH 找解释器，而不是写死某台机器的路径。
 $py = (Get-Command python -ErrorAction SilentlyContinue).Source
 if (-not $py) { throw "python not found on PATH" }
 

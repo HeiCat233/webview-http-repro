@@ -1,15 +1,14 @@
-"""Regression tests for the defects found in the independent review.
+"""回归测试：锁定独立复审中发现的缺陷，防止它们悄悄复发。
 
-Each test pins one concrete defect so it cannot silently come back:
+每个测试对应一个具体缺陷：
 
-  test_arg_reg_*              - register forms that previously resolved to None
-                                and silently dropped boolean arguments
-  test_const_before_*         - constant tracing, including "absent" vs "unparsed"
-  test_classify_*             - local content must not be reported as blocked
-  test_policy_*               - the four-state cleartext decision chain
-  test_bases_cover_contexts   - every context must be launchable
+  test_arg_reg_*              寄存器形态（曾解析成 None，导致布尔参数被丢掉）
+  test_const_before_*         常量追溯，含 "absent" 与 "unparsed" 的区分
+  test_classify_*             本地内容不能被判成 blocked
+  test_policy_*               明文策略的四态判定链
+  test_bases_cover_contexts   每个上下文都必须能被启动
 
-Run with:
+运行：
     python -m pytest tests/ -q
     python -m unittest discover -s tests -v
 """
@@ -27,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def _load(name: str, relpath: str):
     """Import a module by path, stubbing heavy optional deps when missing."""
-    # loguru and androguard are only needed for the parts we do not exercise.
+    # loguru 和 androguard 只在没跑到的部分才需要，缺库时用桩模块顶上。
     for mod, attr in (("loguru", "logger"), ("androguard", None)):
         if mod not in sys.modules:
             try:

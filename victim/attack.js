@@ -1,4 +1,4 @@
-// Payload injected by dyn/mitm_addon.py when the victim app fetches app.js over HTTP.
+// 当受害者应用请求 app.js 时，由 dyn/mitm_addon.py 注入的恶意载荷 over HTTP.
 (function () {
   document.body.innerHTML =
     '<div style="position:fixed;inset:0;background:#fff;font:16px sans-serif;padding:24px">' +

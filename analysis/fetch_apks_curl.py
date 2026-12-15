@@ -1,19 +1,17 @@
-"""Corpus fetcher built on the `curl` binary instead of `requests`.
+"""基于 curl 命令的语料抓取器（不走 requests）。
 
-Why this exists
----------------
-On this host the mirror (mirrors.tuna.tsinghua.edu.cn) completes a plain
-`curl` request but the Python `requests`/`urllib3` TLS handshake is aborted with
-`SSL: UNEXPECTED_EOF_WHILE_READING`.  Python's bundled OpenSSL handshake gets
-dropped by the mirror's edge, while curl.exe succeeds.  Rather than fight the
-TLS stack, this fetcher shells out to curl with bounded parallelism, resume,
-retries and SHA-256 verification.
+为什么单独写一个
+----------------
+本机上，镜像站（mirrors.tuna.tsinghua.edu.cn）用 curl 能正常完成请求，
+但 Python 的 requests/urllib3 握手会被中断（`SSL: UNEXPECTED_EOF_WHILE_READING`）。
+curl.exe 能成功。与其和 TLS 栈较劲，不如直接调 curl：支持
+并发、断点续传、重试和 SHA-256 校验。
 
-Same selection semantics as `fetch_apks.py` (seed, size window, meta.csv
-columns) so results stay comparable to the earlier 5-APK baseline.
+选包语义和旧版 fetch_apks.py 保持一致（同一个随机种子、大小窗口、
+同样的 meta.csv 列），这样结果才能和更早的基线对比。
 
-Usage
------
+用法
+----
   python analysis/fetch_apks_curl.py --limit 100
   python analysis/fetch_apks_curl.py --limit 300 --workers 12
 """
@@ -31,12 +29,13 @@ import subprocess
 import sys
 import time
 
-MIRROR = "https://mirrors.tuna.tsinghua.edu.cn/fdroid/repo"
+MIRROR = "https://mirrors.tuna.tsinghua.edu.cn/fdroid/repo"   # 清华 F-Droid 镜像
 UA = "webview-http-repro/1.0 (course assignment; local analysis only)"
 CURL = "curl.exe"
 
 
 def load_index(cache: str, repo: str) -> dict:
+    """读取镜像的 index-v1.json；本地有缓存（大于 1MB）就直接用。"""
     if os.path.exists(cache) and os.path.getsize(cache) > 1_000_000:
         print("[*] index cache:", cache, flush=True)
         with open(cache, encoding="utf-8") as fh:
@@ -53,6 +52,7 @@ def load_index(cache: str, repo: str) -> dict:
 
 
 def candidates(index: dict):
+    """把 index 里的每个包变成一条候选记录（取最新版本）。"""
     apps = {a["packageName"]: a for a in index.get("apps", [])}
     for pkg, versions in index.get("packages", {}).items():
         if not versions:
@@ -77,6 +77,7 @@ def candidates(index: dict):
 
 
 def _sha256(path: str) -> str:
+    """算文件的 SHA-256，用来校验下载完整性。"""
     h = hashlib.sha256()
     with open(path, "rb") as fh:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
@@ -85,6 +86,11 @@ def _sha256(path: str) -> str:
 
 
 def fetch_one(repo: str, item: dict, outdir: str, retries: int = 3) -> bool:
+    """下载一个 APK。
+
+    已存在且大小对得上就直接跳过（断点续传）。
+    失败会重试；下完之后校验 SHA-256。
+    """
     dest = os.path.join(outdir, item["apk"])
     if os.path.exists(dest) and os.path.getsize(dest) == item["size"]:
         print(f"    = {item['apk']}", flush=True)
@@ -146,7 +152,7 @@ def main() -> int:
     print(f"[*] candidates={len(pool)} target={args.limit} workers={args.workers}", flush=True)
 
     on_disk = {n for n in os.listdir(args.out) if n.lower().endswith(".apk")}
-    # Keep whatever is already there, then top up to --limit from the pool.
+    # 已有的先保留，再从候选池补到 --limit 个。
     have = [c for c in pool if c["apk"] in on_disk]
     todo = [c for c in pool if c["apk"] not in on_disk]
     todo = todo[: max(0, args.limit - len(have))]

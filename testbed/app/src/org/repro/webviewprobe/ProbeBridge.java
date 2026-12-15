@@ -5,7 +5,7 @@ import android.webkit.JavascriptInterface;
 
 import org.json.JSONObject;
 
-/** Receives callbacks from the injected probe page. */
+/** 接收注入的探针页面发来的回调（网页里的 Probe.log(...) 会调到这里）。 */
 public class ProbeBridge {
     private final String cid;
 

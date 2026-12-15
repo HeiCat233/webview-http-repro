@@ -1,32 +1,28 @@
-"""HTTPS upgrade feasibility probe (paper Section 5 / 66.13%).
+"""HTTPS 升级可行性探活（论文 §5 / 66.13% 那个数）。
 
-Claim under test
-----------------
-The paper reports that 66.13% of the observed HTTP URLs could have been served
-over HTTPS: the *same* resource is reachable via https, but WebView issued a
-plaintext request anyway because WebView (unlike Chrome/Firefox/Brave) performs
-no automatic upgrade.
+要验证的结论
+------------
+论文说：观测到的 HTTP 资源里，66.13% 其实也能走 HTTPS——同一个资源在
+https 上也能访问到，但 WebView 还是发了明文请求，因为 WebView
+（不像 Chrome/Firefox/Brave）不会自动升级。
 
-Method
-------
-1. Collect every absolute http:// URL seen in the static corpus (loadUrl targets
-   and loadDataWithBaseURL base URLs recovered as string constants).
-2. For each unique host, probe https://<host>/ once and record:
-     - does the TLS handshake succeed,
-     - does the request return a 2xx/3xx response.
-3. Report how many of the recorded HTTP origins are "upgradable", i.e. an HTTPS
-   endpoint exists for the host that already served cleartext content.
+方法
+----
+1. 从静态语料里收集所有绝对的 http:// URL（loadUrl 目标 + loadDataWithBaseURL
+   的 base URL，都是能从字符串常量恢复出来的）。
+2. 对每个域名，探一次 https://<host>/，记录：
+     - TLS 握手是否成功
+     - 返回是否 2xx/3xx
+3. 统计有多少个曾以明文提供内容的域名，其 HTTPS 端点也存在（即"可升级"）。
 
-Scope note
-----------
-We probe the **origin**, not the exact path: the static corpus only recovers
-constant strings, and re-requesting arbitrary third-party paths from a course
-assignment would be inappropriate. Origin-level reachability is the honest,
-defensible proxy for "this resource could have been served over HTTPS", and it
-is reported as such.
+范围说明
+--------
+我们探的是**域名（origin）**，不是具体路径：静态语料只能恢复常量字符串，
+而且拿作业名义去重复请求任意第三方路径不合适。域名级可达性是对
+"这个资源本可以走 HTTPS"的诚实代理，报告里如实标注了这一点。
 
-Usage
------
+用法
+----
   python analysis/https_probe.py
   python analysis/https_probe.py --timeout 6 --out results/https_probe.json
 """
@@ -50,7 +46,7 @@ UA = "webview-http-repro/1.0 (course assignment; origin reachability check)"
 
 
 def http_origins(per_app_path: str) -> dict[str, list[str]]:
-    """host -> list of APKs that reference an http:// URL on that host."""
+    """从 per_app.jsonl 里提取所有 http:// 域名，返回 {域名: [引用它的APK 列表]}。"""
     out: dict[str, list[str]] = {}
     with open(per_app_path, encoding="utf-8") as fh:
         for line in fh:
@@ -82,6 +78,7 @@ def http_origins(per_app_path: str) -> dict[str, list[str]]:
 
 
 def probe(host: str, timeout: float) -> dict:
+    """探一个域名的 https://<host>/ 是否可达，返回结果字典。"""
     url = f"https://{host}/"
     rec = {"host": host, "url": url, "handshake": False, "status": None,
            "upgradable": False, "error": None}
@@ -104,6 +101,7 @@ def probe(host: str, timeout: float) -> dict:
 
 
 def wilson(k: int, n: int, z: float = 1.96):
+    """Wilson 置信区间，返回 (p, 下界, 上界)。"""
     import math
     if n == 0:
         return (0.0, 0.0, 0.0)
@@ -115,6 +113,7 @@ def wilson(k: int, n: int, z: float = 1.96):
 
 
 def main() -> int:
+    """主流程：收集域名 → 并发探活 → 统计可升级比例 → 输出 JSON。"""
     here = os.path.dirname(os.path.abspath(__file__))
     root = os.path.abspath(os.path.join(here, ".."))
     ap = argparse.ArgumentParser()

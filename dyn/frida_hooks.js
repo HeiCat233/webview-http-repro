@@ -1,5 +1,5 @@
-// Optional: observe WebView API calls of a third-party app without patching it.
-// frida -U -f <package> -l dyn/frida_hooks.js --no-pause
+// 可选：不修改 APK 就能观察第三方应用的 WebView API 调用 it.
+// 用法：frida -U -f <package> -l dyn/frida_hooks.js --no-pause
 
 Java.perform(function () {
     var Settings = Java.use("android.webkit.WebSettings");

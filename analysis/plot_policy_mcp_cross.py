@@ -1,18 +1,15 @@
-"""Cross-tab figure: cleartext policy x MCP setting for WebView apps.
+"""交叉表图：WebView 应用的"明文策略 × MCP 设置"。
 
-The headline paper ratio ("69.96% of apps that allow all cleartext also relax
-MCP") cannot be reproduced on the F-Droid corpus because only 5 apps satisfy the
-denominator. This figure instead shows the *distribution* of the two independent
-switches across every WebView app in our corpus, which is where the interesting
-observation lives:
+论文的招牌比例（"允许全部明文的应用里 69.96% 也放宽了 MCP"）在 F-Droid
+语料上复现不了，因为满足分母条件的应用只有 5 个。所以这张图改画
+**两个独立开关在全语料中的分布**，有趣的地方正在这里：
 
-    apps that BLOCK cleartext sometimes still RELAX MCP
+    禁止明文的应用，有时候仍然会放宽 MCP
 
-i.e. the two knobs are configured independently, and hardening one does not
-imply hardening the other.
+也就是说两个开关是各自配置的，把一个收紧并不代表另一个也收紧了。
 
-Usage
------
+用法
+----
   python analysis/plot_policy_mcp_cross.py
 """
 

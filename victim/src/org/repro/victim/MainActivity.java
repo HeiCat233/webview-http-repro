@@ -10,8 +10,8 @@ import android.webkit.WebViewClient;
 import java.io.FileOutputStream;
 
 /**
- * Vulnerable hybrid app: file:// origin + universal file access + JS bridge +
- * COMPATIBILITY_MODE + a remote script fetched over plain HTTP.
+ * 故意留漏洞的混合应用：file:// 来源 + 通用文件访问 + JS 桥 +
+ * COMPATIBILITY_MODE + 一个走明文 HTTP 拉取的远程脚本。
  */
 public class MainActivity extends Activity {
     static final String TAG = "VICTIM";

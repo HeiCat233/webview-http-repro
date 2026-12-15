@@ -1,34 +1,33 @@
-"""Author-faithful aggregation of per_app.jsonl (E2, paper sections 5.2-5.6).
+"""按论文口径聚合 per_app.jsonl（对应论文 §5.2–§5.6）。
 
-Differences from aggregate.py
------------------------------
-`aggregate.py` computes "all_allowed" as `uses_cleartext is True`, which is not
-what the Android platform (and the authors' `CleartextSecurityAnalyzer`) do:
+和旧版 aggregate.py 的区别
+--------------------------
+旧版把 "all_allowed" 简单算成 `uses_cleartext is True`，这不是安卓平台
+（以及作者的 CleartextSecurityAnalyzer）的真实行为：
 
-  * `<application android:usesCleartextTraffic>` is only honoured by WebView for
-    apps with targetSdk >= 26 (`target < 26` => WebView allows cleartext no
-    matter what the manifest says);
-  * with targetSdk >= 28 and no attribute, the platform default is "blocked";
-  * a Network Security Config overrides the manifest attribute entirely;
-  * the attribute parser is lenient: anything that is not literally
-    `false` / `FALSE` / `0` is read as *permitted*, so `trust`, `${placeholder}`
-    and `@string/x` all end up allowing cleartext (paper Section 5.2,
-    "Configuration issues").
+  * `<application android:usesCleartextTraffic>` 这个属性，WebView 只对
+    targetSdk >= 26 的应用生效（target < 26 时，不管 manifest 怎么写，
+    WebView 都允许明文）；
+  * targetSdk >= 28 且没写这个属性时，平台默认是"禁止"；
+  * 网络安全配置（NSC）会完全覆盖 manifest 属性；
+  * 属性解析是宽松的：只要不是字面 `false` / `FALSE` / `0`，都会被读成
+    "允许"——所以 `trust`、`${占位符}`、`@string/x` 这些写法最后都是
+    允许明文（论文 §5.2「Configuration issues」一节）。
 
-This script re-derives the paper's four policy states per app so the ratios are
-directly comparable to the paper:
+本脚本按论文的口径重新推导每个应用的四种策略状态，这样算出来的比例
+才能直接和论文对照：
 
-    all_allowed  - cleartext permitted for every domain
-    any_allowed  - cleartext permitted for at least one domain
-    all_blocked  - cleartext blocked for every domain
-    unknown      - policy cannot be inferred statically
+    all_allowed  所有域名都允许明文
+    any_allowed  至少一个域名允许明文
+    all_blocked  所有域名都禁止明文
+    unknown      静态分析判断不出来
 
-It also adds the "of apps that allow all HTTP, how many relax MCP" ratio that the
-paper reports (69.96%) and the `loadDataWithBaseURL` non-HTTPS base-URL ratio
-(51.65%).
+另外还会算两个论文报过的比例：允许全部明文的应用里有多少放宽了 MCP
+（论文 69.96%），以及 loadDataWithBaseURL 的非 HTTPS base URL 占比
+（论文 51.65%）。
 
-Usage
------
+用法
+----
   python analysis/aggregate_paper.py
   python analysis/aggregate_paper.py --out results/summary_paper.json
 """
@@ -46,13 +45,17 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-# Values the Android attribute parser reads as "cleartext blocked".
+# 安卓属性解析器把它读成"禁止明文"的三个值
 BLOCKING_TOKENS = {"false", "FALSE", "0"}
-# Values that mean "not a literal boolean": treated as permitted, but flagged.
+# 表示"不是标准布尔值"的特殊前缀：会被当成允许，但单独标记出来
 MALFORMED_MARKERS = ("@", "${", "$")
 
 
 def wilson(k: int, n: int, z: float = 1.96):
+    """Wilson 置信区间（比例的 95% 区间），返回 (p, 下界, 上界)。
+
+    小样本时比正态近似更准——我们的分母经常只有几十个。
+    """
     if n == 0:
         return (0.0, 0.0, 0.0)
     p = k / n
@@ -63,12 +66,14 @@ def wilson(k: int, n: int, z: float = 1.96):
 
 
 def pct(k, n):
+    """把 (命中数, 总数) 包成 {n, of, pct, ci95} 结构。"""
     p, lo, hi = wilson(k, n)
     return {"n": k, "of": n, "pct": round(p * 100, 2),
             "ci95": [round(lo * 100, 2), round(hi * 100, 2)]}
 
 
 def is_malformed(value) -> bool:
+    """判断一个属性值是不是"非标准布尔值"（如 trust、${占位符}）。"""
     if value is None or isinstance(value, bool):
         return False
     text = str(value).strip()
@@ -78,7 +83,10 @@ def is_malformed(value) -> bool:
 
 
 def attr_permits(value) -> bool | None:
-    """Lenient manifest-attribute semantics. None = attribute absent."""
+    """按安卓的宽松语义判断属性值是否允许明文。None 表示属性缺失。
+
+    只有字面的 false / FALSE / 0 算禁止，其余（包括写错的 trust）都算允许。
+    """
     if value is None:
         return None
     if isinstance(value, bool):
@@ -87,47 +95,45 @@ def attr_permits(value) -> bool | None:
 
 
 def _cap(webview: list, field: str) -> dict:
-    """Report both "called the API" and "argument resolved to literal true".
+    """同时报告"调用过这个 API"和"参数解析为字面 true"两种口径。
 
-    Collapsing these into one ratio is what previously turned 22 apps calling
-    setJavaScriptEnabled into a reported 9: the unresolved arguments were simply
-    filtered out by `any(v is True ...)`. Keeping them separate makes the gap
-    visible instead of letting it look like "the capability is absent".
+    把两者混成一个比例，会把 22 个调用 setJavaScriptEnabled 的应用
+    报成 9 个——因为参数解析不了的被 `any(v is True ...)` 过滤掉了。
+    分开报告才能让这个差距看得见，而不是让人误以为"功能不存在"。
 
-    Two field shapes exist in per_app.jsonl:
-      * counters  (e.g. "bridge") - an int call count, presence means "called"
-      * flag lists (e.g. "js", "universal") - one entry per call site, each
-        True / False / None
+    per_app.jsonl 里字段有两种形态：
+      * 计数器（如 "bridge"）—— 整数调用次数，存在即表示"调用过"
+      * 标志列表（如 "js"、"universal"）—— 每个调用点一项，True / False / None
     """
     n = len(webview)
 
     def as_values(r):
+        """把字段值统一成列表：计数器展开成 N 个 True，布尔包成单元素列表。"""
         v = r.get(field)
         if v is None:
             return []
         if isinstance(v, int) and not isinstance(v, bool):
-            # A counter: one resolved "true" per call is the honest reading of
-            # "the app does enable this", so treat presence as called.
+            # 计数器：一次调用记一个 True。只要调用了就算"有这个能力"
             return [True] * v
         if isinstance(v, bool):
             return [v]
         return list(v)
 
-    called = [r for r in webview if as_values(r)]
-    set_true = [r for r in webview if any(x is True for x in as_values(r))]
-    unresolved = sum(1 for r in webview for x in as_values(r) if x is None)
+    called = [r for r in webview if as_values(r)]                      # 调用过的
+    set_true = [r for r in webview if any(x is True for x in as_values(r))]  # 参数为真的
+    unresolved = sum(1 for r in webview for x in as_values(r) if x is None)   # 参数没解析出来
     out = pct(len(set_true), n)
     out["called_n"] = len(called)
     out["called_pct"] = round(len(called) / n * 100, 2) if n else 0.0
     out["unresolved_arguments"] = unresolved
-    out["note"] = ("set_true counts apps whose argument resolved to a literal true; "
-                   "called_n counts apps that invoke the API regardless of argument "
-                   "resolution. The difference is unresolved_arguments.")
+    out["note"] = ("set_true 统计参数解析为字面 true 的应用数；"
+                   "called_n 统计调用过该 API 的应用数（不看参数解析）。"
+                   "两者之差就是 unresolved_arguments。")
     return out
 
 
 def _resolution_stats(good: list) -> dict:
-    """Aggregate per-API argument resolution counts across the corpus."""
+    """汇总全语料每个 API 的参数解析情况（calls/resolved/absent/unparsed）。"""
     totals: dict[str, dict[str, int]] = {}
     for r in good:
         for api, s in (r.get("call_sites") or {}).items():
@@ -142,6 +148,17 @@ def _resolution_stats(good: list) -> dict:
 
 
 def classify_policy(rec: dict) -> dict:
+    """判断一个应用的明文策略状态（四选一）。
+
+    判断顺序（优先级从高到低）：
+      1. 有网络安全配置 → 以 NSC 为准（配置覆盖 manifest）
+      2. targetSdk < 26 → WebView 不读这个属性，一律允许
+      3. 看 manifest 的 usesCleartextTraffic（宽松解析）
+      4. 属性缺失 → 按 targetSdk 取平台默认值
+
+    返回的字典里除了 state 还有 reason（为什么这么判），
+    后者在报告里会按原因分类统计。
+    """
     target = rec.get("target_sdk")
     raw = rec.get("uses_cleartext_raw")
     malformed = rec.get("malformed_cleartext", False)
@@ -155,7 +172,7 @@ def classify_policy(rec: dict) -> dict:
     if malformed:
         out["malformed_value"] = raw
 
-    # 1. Network Security Config wins over the manifest attribute.
+    # 1. 有网络安全配置的话，它能覆盖 manifest 属性
     if nsc_file:
         dom_vals = [v for _, v in nsc_domains]
         if nsc_base is True:
@@ -172,21 +189,21 @@ def classify_policy(rec: dict) -> dict:
             out["reason"] = "NSC present but cleartextTrafficPermitted not resolvable"
         return out
 
-    # 2. targetSdk < 26: WebView ignores the attribute, cleartext is on.
+    # 2. targetSdk < 26：WebView 不读这个属性，一律允许明文
     if isinstance(target, int) and target < 26:
         out["state"] = "all_allowed"
         out["webview_honours_attr"] = False
         out["reason"] = "targetSdk < 26: WebView ignores usesCleartextTraffic"
         return out
 
-    # 3. Manifest attribute (lenient parse).
+    # 3. 看 manifest 的 usesCleartextTraffic（宽松解析）
     permits = attr_permits(raw)
     if permits is True:
         out["state"] = "all_allowed"
-        # Distinguish a plain "true" from a value the platform only accepts
-        # because of its lenient parser (e.g. "trust", "${placeholder}").
-        # Lumping them together made 18 ordinary `true` declarations look like
-        # configuration errors.
+        # 区分两种“允许”：一种是普通的 true，另一种是平台因为宽松解析才放行的值
+        # （如 trust、${placeholder}）
+        # 之前把两者混在一起，导致 18 个正常的 true 声明看起来像“配置错误”
+        # （如实报告）
         text = str(raw).strip()
         if text in ("true", "TRUE"):
             out["reason"] = "usesCleartextTraffic=true"
@@ -200,7 +217,7 @@ def classify_policy(rec: dict) -> dict:
         out["reason"] = "usesCleartextTraffic=false/0"
         return out
 
-    # 4. Attribute absent: platform default.
+    # 4. 属性缺失 → 按 targetSdk 取平台默认值
     if isinstance(target, int) and target < 28:
         out["state"] = "all_allowed"
         out["reason"] = "targetSdk < 28 and attribute absent: cleartext default on"
@@ -239,14 +256,14 @@ def main() -> None:
     webview = [r for r in good if r.get("has_webview")]
     nw = len(webview)
 
-    # The paper's 69.96% denominator: apps that allow ALL cleartext and use WebView.
+    # 论文 69.96% 的分母：允许全部明文 且 使用了 WebView 的应用
     wv_all_allowed = [r for r in webview if r["_policy"]["state"] == "all_allowed"]
     relax = [r for r in wv_all_allowed if set(r.get("mcp", [])) & {"A", "C"}]
     relax_A = [r for r in wv_all_allowed if "A" in r.get("mcp", [])]
     relax_C = [r for r in wv_all_allowed if "C" in r.get("mcp", [])]
     mcp_called = [r for r in wv_all_allowed if r.get("mcp")]
 
-    # loadDataWithBaseURL with a non-HTTPS base URL (paper 51.65%).
+    # loadDataWithBaseURL 使用非 HTTPS base URL 的占比（论文 51.65%）
     base_users = [r for r in wv_all_allowed if r.get("base_urls")]
     base_non_https = [
         r for r in base_users
@@ -304,10 +321,10 @@ def main() -> None:
         },
         "capabilities_among_all_webview": {
             "denominator": nw,
-            # "called" counts apps that invoke the API at all; "set_true" counts
-            # apps whose argument resolved to a literal true. The two differ when
-            # the argument is a variable, so both are reported and the gap is
-            # never silently collapsed into one number.
+            # "called" 统计调用过该 API 的应用；"set_true" 统计参数解析为 true 的应用
+            # 两者的差别来源于参数是变量的情况——
+            # 所以两个口径都报告出来，
+            # 差距永远不会被悄悄压缩成一个数。
             "javascript_interface": _cap(webview, "bridge"),
             "universal_file_access": _cap(webview, "universal"),
             "js_enabled": _cap(webview, "js"),

@@ -1,5 +1,5 @@
 <#
-Create and boot the webview_lab emulator, install the lab CA, install both APKs.
+创建并启动 webview_lab 模拟器，安装实验 CA 证书，再安装两个 APK。
 
   pwsh scripts\setup_env.ps1
   pwsh scripts\setup_env.ps1 -SkipBoot      # only install CA / APKs on a running device

@@ -1,7 +1,10 @@
-"""Drive the WebView probe app through the 108-case behaviour matrix.
+"""驱动 WebView 探针应用跑混合内容行为矩阵。
 
-Requires: emulator running, org.repro.webviewprobe installed, test bed server
-reachable from the emulator at 10.0.2.2:8080 / :8443.
+覆盖 A/N/C 三种 MCP 模式 × 10 种上下文 × 6 种探针元素。
+先用 --tier core 跑 6 种核心上下文，--tier all 跑全部。
+
+运行前提：模拟器已启动、org.repro.webviewprobe 已安装、
+测试台服务器可从模拟器访问（10.0.2.2:8080 / :8443）。
 
   python dyn/run_matrix.py --tier core
   python dyn/run_matrix.py --tier ext --wait 6
@@ -27,7 +30,7 @@ PROBES = ["top", "img", "script", "css", "audio", "iframe"]
 HOST = "10.0.2.2"
 HTTP = f"http://{HOST}:8080"
 HTTPS = f"https://{HOST}:8443"
-# control plane runs on the host, not inside the emulator
+# 控制面在宿主机上，不在模拟器里
 CONTROL = "http://127.0.0.1:8080"
 
 CORE_CONTEXTS = ["https_page", "http_page", "noscheme", "file_base", "opaque_data", "blank_base"]
@@ -42,10 +45,10 @@ BASES = {
     "base_empty": "",
 }
 
-# Contexts that load through loadData() instead of loadDataWithBaseURL().
-# The opaque-origin case deliberately has no base URL -- that absence is what
-# makes mixed content enforcement inapplicable -- so it must not be looked up
-# in BASES. Previously it was, which raised KeyError on every run.
+# 这些上下文用 loadData() 加载（而不是 loadDataWithBaseURL）
+# 不透明来源这个用例故意没有 base URL —— 正是这个“没有”
+# 让混合内容限制不适用 —— 所以它不该去 BASES 里查
+# 之前查了 BASES，导致每次跑都抛 KeyError。
 LOADDATA_CONTEXTS = {"opaque_data"}
 
 
@@ -95,7 +98,7 @@ def launch(case: dict, wait: float) -> None:
         adb(["shell", "am", "start", "-W", "-n", PKG,
              "-e", "load", "url", "-e", "url", top] + kwargs)
     elif ctx in LOADDATA_CONTEXTS:
-        # loadData(): no base URL at all, so the page gets an opaque origin.
+        # loadData()：完全没有 base URL，页面得到不透明来源。
         sub = f"{HTTP}/probe/{probe}/{cid}"
         adb(["shell", "am", "start", "-W", "-n", PKG,
              "-e", "load", "data", "-e", "sub", sub] + kwargs)
@@ -136,14 +139,14 @@ def classify(case, hits, events) -> tuple[str, str]:
     if "https" in schemes:
         return "https", "https request observed"
 
-    # No server hit. Distinguish "the request never happened because the content
-    # is local/inline" from "the request was actively blocked".
+    # 服务器没命中。要区分两种“没有请求”：
+    # 一是内容本来就在本地所以不该有请求，二是请求被主动拦截了。
     #
-    # Reaching onPageFinished with no request is the *expected* outcome for
-    # loadData(), file://, and about:blank -- those pages render entirely from
-    # local content, so there is nothing to request. Previously this was
-    # classified as "blocked", which inflated the blocked rate with every
-    # local-context case.
+    # 页面加载完成但没有请求，对 loadData / file:// / about:blank 来说是
+    # 预期的正常结果 —— 这些页面完全靠本地内容渲染，
+    # 本来就没有东西可请求。之前这个情况会被判成 blocked，
+    # 导致拦截率被所有本地上下文的用例虚增。
+    # （已修正）
     local_context = case["context"] in ("file_base", "opaque_data", "blank_base",
                                         "base_null", "base_empty")
     errs = [e for e in events if e.get("detail") == "error"]
@@ -154,7 +157,7 @@ def classify(case, hits, events) -> tuple[str, str]:
     if local_context:
         return "inline", "local content, no network resource expected"
     if finished:
-        # Remote context finished without any request reaching the server.
+        # 远程上下文加载完成，但服务器没收到任何请求。
         return "unobserved", "page finished but no request recorded"
     return "unobserved", "no server hit and no logcat event"
 
