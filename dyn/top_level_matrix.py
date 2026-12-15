@@ -54,6 +54,10 @@ CONTEXTS = [
 
 
 def adb(args: list[str], timeout: int = 40) -> str:
+    """执行一条 adb 命令，返回 stdout。
+
+    ANDROID_HOME 未设置时直接报错退出（不硬编码机器路径）。
+    """
     sdk = os.environ.get("ANDROID_HOME")
     if not sdk:
         raise SystemExit("ANDROID_HOME is not set; point it at your Android SDK")
@@ -64,6 +68,7 @@ def adb(args: list[str], timeout: int = 40) -> str:
 
 
 def reset() -> None:
+    """清空测试台的命中日志，让下一个用例从零开始记录。"""
     try:
         requests.get(CONTROL + "/reset", timeout=5)
     except Exception:
@@ -71,6 +76,7 @@ def reset() -> None:
 
 
 def hits() -> list[dict]:
+    """从测试台取回当前所有命中记录（每个请求一行，含实际协议）。"""
     try:
         return requests.get(CONTROL + "/log.json", timeout=5).json()
     except Exception:
@@ -78,6 +84,13 @@ def hits() -> list[dict]:
 
 
 def launch_case(ctx: str, mode: str, cid: str, variant: str) -> None:
+    """启动一个用例：按加载路径拼好 intent 参数，用 am start 拉起探针应用。
+
+    6 条加载路径对应 6 种 intent 组合：
+      https_url / http_url / noscheme → load=url，给顶层 url
+      file_url                        → load=url，给本地文件
+      data_https_base / data_other_base → load=base，给 base + 子资源 url
+    """
     common = ["-e", "mode", mode, "-e", "cid", cid, "-e", "variant", variant]
     sub = f"http://{HOST}:{HTTP_PORT}/probe/img/{cid}"
 
@@ -110,6 +123,17 @@ def launch_case(ctx: str, mode: str, cid: str, variant: str) -> None:
 
 
 def classify(ctx: str, got: list[dict]) -> tuple[str, str, str]:
+    """从服务器命中日志判定这一格的结果。
+
+    返回 (顶层协议, 子资源结果, 明细)：
+      top  —— 顶层页面实际走的是 http / https / none
+      sub  —— 子资源结果，三种可能：
+          plaintext      HTTP 子资源请求到达了服务器（走了明文）
+          https          走加密
+          not-requested  页面加载成功，但子资源请求从未到达服务器
+          no-subresource 这个上下文本身不带子资源（file_url）
+    判定只看服务器日志里的 scheme，不看应用自己的 logcat。
+    """
     page = [h for h in got if h.get("kind") == "page"]
     probe = [h for h in got if h.get("kind") == "probe"]
     page_schemes = {h.get("scheme") for h in page if h.get("scheme")}
@@ -131,6 +155,11 @@ def classify(ctx: str, got: list[dict]) -> tuple[str, str, str]:
 
 
 def main() -> int:
+    """主流程：3 种 MCP 模式 × 6 条加载路径 = 18 格，逐格跑完后写 CSV。
+
+    每格都先 reset 命中日志，再 force-stop、am start 拉起探针，
+    等 --wait 秒后读服务器日志做判定。
+    """
     here = os.path.dirname(os.path.abspath(__file__))
     root = os.path.abspath(os.path.join(here, ".."))
     ap = argparse.ArgumentParser()

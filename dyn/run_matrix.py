@@ -53,6 +53,7 @@ LOADDATA_CONTEXTS = {"opaque_data"}
 
 
 def adb(args: list[str], timeout: int = 30) -> str:
+    """执行一条 adb 命令，返回 stdout。ANDROID_HOME 必须是已设置的。"""
     exe = os.path.join(os.environ["ANDROID_HOME"], "platform-tools", "adb.exe")
     out = subprocess.run([exe] + args, capture_output=True, text=True,
                          encoding="utf-8", errors="replace", timeout=timeout)
@@ -60,6 +61,7 @@ def adb(args: list[str], timeout: int = 30) -> str:
 
 
 def reset_server(base: str) -> None:
+    """清空测试台的命中日志，给下一个用例一个干净起点。"""
     try:
         requests.get(base + "/reset", timeout=5)
     except Exception:
@@ -67,6 +69,7 @@ def reset_server(base: str) -> None:
 
 
 def server_hits(base: str) -> list[dict]:
+    """取回测试台的命中列表（每条含 kind / scheme / path）。"""
     try:
         return requests.get(base + "/log.json", timeout=5).json()
     except Exception:
@@ -74,6 +77,10 @@ def server_hits(base: str) -> list[dict]:
 
 
 def build_cases(tier: str):
+    """按 tier 生成用例：每个 (模式 × 上下文 × 探针元素) 一个 case。
+
+    core 6 种上下文 → 3×6×6=108 个；ext/all 10 种 → 3×10×6=180 个。
+    """
     contexts = CORE_CONTEXTS + (EXT_CONTEXTS if tier in ("ext", "all") else [])
     for mode in MODES:
         for ctx in contexts:
@@ -83,6 +90,13 @@ def build_cases(tier: str):
 
 
 def launch(case: dict, wait: float) -> None:
+    """启动一个 case：按上下文类型拼 intent 参数，am start 拉起探针应用。
+
+    三类上下文分别走不同分支：
+      远程 url（https_page / http_page / noscheme）→ load=url
+      LOADDATA_CONTEXTS（opaque_data）        → load=data（无 base URL）
+      其余（file_base / base_* 等）            → load=base
+    """
     ctx = case["context"]
     probe = case["probe"]
     cid = case["cid"]
@@ -112,6 +126,7 @@ def launch(case: dict, wait: float) -> None:
 
 
 def read_events(cid: str) -> list[dict]:
+    """从 logcat 里捞出本用例的 WVPROBE 事件（JSON 行）。"""
     raw = adb(["logcat", "-d", "-s", "WVPROBE:I"])
     events = []
     for line in raw.splitlines():
@@ -128,6 +143,15 @@ def read_events(cid: str) -> list[dict]:
 
 
 def classify(case, hits, events) -> tuple[str, str]:
+    """从服务器日志 + logcat 事件判定这一格的 outcome，返回 (outcome, 说明)。
+
+    outcome 取五种之一：
+      plaintext  —— 服务器收到 http 请求（走了明文）
+      https      —— 服务器收到 https 请求
+      blocked    —— 有 error 事件（请求被拦）
+      inline     —— 本地上下文（file / opaque / about:blank），本就不该有网络请求
+      unobserved —— 其他情况（页面加载完成但没请求等）
+    """
     rel = [h for h in hits if h.get("cid") == case["cid"]]
     if case["probe"] == "top":
         rel = [h for h in rel if h.get("kind") == "page"]
@@ -163,6 +187,7 @@ def classify(case, hits, events) -> tuple[str, str]:
 
 
 def main() -> None:
+    """主流程：按 --tier 生成全部 case，逐格跑完并写 results/matrix.csv。"""
     here = os.path.dirname(os.path.abspath(__file__))
     root = os.path.abspath(os.path.join(here, ".."))
     ap = argparse.ArgumentParser()
