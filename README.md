@@ -222,15 +222,13 @@ webview-http-repro/
 │   ├── summary_paper.json        按论文口径汇总 + 逐应用判定明细
 │   ├── top_level_full.csv        18 格矩阵结果
 │   ├── https_probe.json          HTTPS 探活结果
-│   ├── figures/                  有效图表
-│   └── _deprecated/              早期作废数据（含作废原因）
-├── docs/                         报告
-│   ├── 原理速查.md
-│   ├── E2_静态分析报告.md
-│   ├── E1_行为矩阵进展与阻塞.md
-│   ├── E8_HTTPS探活限制说明.md
-│   └── 独立复审报告.md
-└── legacy/                       已废弃的实现（不用于产出结论）
+│   └── figures/                  有效图表
+└── docs/                         报告
+    ├── 原理速查.md
+    ├── E2_静态分析报告.md
+    ├── E1_行为矩阵进展与阻塞.md
+    ├── E8_HTTPS探活限制说明.md
+    └── 分工_角色一/二/三.md
 ```
 
 ---

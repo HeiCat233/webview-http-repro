@@ -1,6 +1,0 @@
-cid,mode,load,url,schemes_seen,outcome,server_page_hits,app_events,hit_urls
-nav_noscheme,N,url,10.0.2.2:8080/page/top/http/nav_noscheme,http,http,1,3,http://10.0.2.2:8080/page/top/http/nav_noscheme
-nav_http,N,url,http://10.0.2.2:8080/page/top/http/nav_http,http,http,1,3,http://10.0.2.2:8080/page/top/http/nav_http
-nav_https,N,url,https://10.0.2.2:8443/page/top/https/nav_https,https,https,1,3,https://10.0.2.2:8443/page/top/https/nav_https
-nav_file,N,url,file:///android_asset/empty.html,none,no-network,0,2,
-nav_about,N,url,about:blank,none,no-network,0,2,
